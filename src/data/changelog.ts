@@ -25,6 +25,35 @@ export interface ReleaseEntry {
 
 export const CHANGELOG_RELEASES: readonly ReleaseEntry[] = [
   {
+    version: 'Unreleased (main)',
+    dateLabel: 'Next Release',
+    headline: 'Universal .NET Architectures, Modeling & Impact Engine, and Closed-Loop TDD',
+    summary:
+      'Expands Noctua (cqrslens) beyond MediatR to any .NET codebase — detecting architecture styles, system entrypoints, cross-service flows, and 10+ data stores while adding pre-implementation proposals, impact traces, closed-loop TRX TDD checks, and 14 MCP tools.',
+    changes: [
+      {
+        tag: 'ADDED',
+        category: 'Engine',
+        text: 'Automatic `architectureStyles` detection, `SystemEntrypoints` (Minimal APIs, MVC with `[Area]`/`[ActionName]`, gRPC, Blazor, Razor Pages, Workers, Message Consumers), cross-service `IntegrationFlows`, C4 `SystemLandscape`, `--view overview`, `--focus`, `--exclude-tests`, and `get_system_overview` MCP tool.',
+      },
+      {
+        tag: 'ADDED',
+        category: 'Engine',
+        text: 'Universal non-EF `DataStores` discovery (`EF Core`, `EF6`, `Linq2Db`, `Dapper`, `MongoDB`, `NHibernate`, `ADO.NET`, `Redis`, `Cosmos DB`, `Marten`/`RavenDB`), `Direct Flows`, and zero-Mediator `Operation Sequences` (`--render interactive` and zero-JS CSP `--render svg`).',
+      },
+      {
+        tag: 'ADDED',
+        category: 'Rules',
+        text: '12th architecture rule `CircularServiceDependency` detecting unambiguous constructor-injected DI cycles across production services (`0` false positives across the 10-repo OSS gauntlet).',
+      },
+      {
+        tag: 'ADDED',
+        category: 'MCP',
+        text: 'Pre-implementation modeling & closed-loop TDD engine (`--proposal`, `--impact` / `--impact-kind`, `--draft-slice`, `--slice-design`, `--tdd-check --test-results`) exposing 14 read-only MCP tools, 3 hardened workflow prompts, and `McpPathGuard` (`--allow-root`) / `SafeXmlLoader` security.',
+      },
+    ],
+  },
+  {
     version: '1.1.0',
     dateLabel: '2026-11-13',
     isLatest: true,

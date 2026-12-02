@@ -177,7 +177,7 @@ export const IntegrationsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 2: Interactive 7-Tool MCP Payload Inspector */}
+      {/* Section 2: Interactive 14-Tool MCP Payload Inspector */}
       <section
         id="mcp-tools"
         aria-labelledby="mcp-tools-heading"
@@ -189,10 +189,10 @@ export const IntegrationsPage: React.FC = () => {
               id="mcp-tools-heading"
               className="m-0 text-[clamp(1.65rem,2.9vw,2.35rem)] font-medium tracking-[-0.025em] leading-[1.16] text-balance text-[var(--color-text-primary)]"
             >
-              Seven read-only MCP tools exposed to your agent.
+              Fourteen read-only MCP tools exposed to your agent.
             </h2>
             <p className="mt-3 mb-0 font-editorial-sans text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-              Inspect the structured responses returned to LLM tool calls over local stdio.
+              Inspect the structured responses returned to LLM tool calls over local stdio (alongside three hardened prompts and workspace path confinement via <code className="font-editorial-mono text-xs">--allow-root</code>).
             </p>
           </div>
 

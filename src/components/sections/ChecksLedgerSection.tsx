@@ -51,6 +51,11 @@ const RULES: readonly RuleSpec[] = [
     summary: 'A dependency cycle exists in the resolved .csproj reference graph.',
   },
   {
+    id: 'CircularServiceDependency',
+    severity: 'warning',
+    summary: 'Two or more production DI services form a constructor-injected dependency cycle.',
+  },
+  {
     id: 'CommandWithoutValidator',
     severity: 'warning',
     summary: 'A state-mutating Command has no FluentValidation or FastEndpoints validator.',
@@ -114,7 +119,7 @@ export const ChecksLedgerSection: React.FC = () => {
               id="checks-heading"
               className="m-0 text-[clamp(1.7rem,3.2vw,2.65rem)] font-medium tracking-[-0.025em] leading-[1.16] text-balance text-[var(--color-text-primary)]"
             >
-              Eleven static checks guard every pull request.
+              Twelve static checks guard every pull request.
             </h2>
             <p className="mt-3 mb-0 max-w-[31rem] text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
               Configure rule severities per repository in{' '}
@@ -226,7 +231,7 @@ export const ChecksLedgerSection: React.FC = () => {
 
         <div className="mt-5 flex justify-start sm:justify-end">
           <Link to="/rules" className="link-quiet">
-            <span>Inspect C# violation &amp; fix examples for all 11 rules</span>
+            <span>Inspect C# violation &amp; fix examples for all 12 rules</span>
             <ChevronRightIcon className="size-3.5" />
           </Link>
         </div>

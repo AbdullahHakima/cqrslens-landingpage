@@ -95,7 +95,7 @@ export const DocsPage: React.FC = () => {
               to="/rules"
               className="inline-flex min-h-[44px] items-center font-editorial-mono text-xs text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)]"
             >
-              Rules Reference (11)
+              Rules Reference (12)
             </Link>
             <Link
               to="/integrations"

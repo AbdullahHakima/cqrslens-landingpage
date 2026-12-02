@@ -12,23 +12,23 @@ export const ROUTES: readonly RouteMeta[] = [
   {
     path: '/',
     label: 'Home',
-    title: `${BRAND.name} — Static .NET & CQRS Architecture Cartography`,
+    title: `${BRAND.name} — Static .NET Architecture Cartography (${BRAND.codename})`,
     description:
-      'Map any MediatR, Mediator, or Wolverine .NET solution without building it. Generates ARCHITECTURE.md diagrams, interactive offline HTML explorers, CI guardrails, and MCP context for coding agents.',
+      'Map any .NET solution (Layered, MVC, Minimal APIs, gRPC, Blazor, Workers, Clean Architecture, MediatR, Mediator, or Wolverine) without building it. Generates ARCHITECTURE.md diagrams, offline zero-JS HTML portals, CI guardrails, TDD checks, and 14 MCP tools.',
   },
   {
     path: '/quickstart',
     label: 'Quickstart',
     title: `Quickstart — ${BRAND.name} (.NET CLI & MCP Setup)`,
     description:
-      'Install CqrsLens and generate your first .NET Clean Architecture & CQRS map, GitHub Actions PR gate, or MCP coding agent server in under 60 seconds.',
+      `Install ${BRAND.name} (${BRAND.nugetPackage}) and generate your first .NET architecture & CQRS map, GitHub Actions PR gate, or 14-tool MCP coding agent server in under 60 seconds.`,
   },
   {
     path: '/features',
     label: 'Features',
     title: `Features & Comparison — ${BRAND.name}`,
     description:
-      'Explore zero-build text and Roslyn static engines, vertical-slice, DI-resolved DbContext and service-call cartography, sequence diagrams, deterministic SVG/Mermaid/SARIF outputs, and comparisons with NetArchTest, ArchUnitNET, and NDepend.',
+      'Explore zero-build text and Roslyn static engines, universal system entrypoints, non-EF data stores, vertical-slice and DI-resolved DbContext cartography, modeling & TDD checks, deterministic SVG/Mermaid/SARIF outputs, and comparisons with NetArchTest, ArchUnitNET, and NDepend.',
     showInHeader: true,
   },
   {
@@ -36,7 +36,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Use Cases',
     title: `Use Cases — ${BRAND.name} Architecture Workflows`,
     description:
-      'Concrete workflows for auditing inherited .NET monorepos, grounding AI coding agents over MCP, enforcing Clean Architecture in pull requests, and tracing EF Core entity blast radius.',
+      'Concrete workflows for auditing inherited .NET monorepos, grounding AI coding agents over 14 MCP tools, enforcing architecture boundaries in pull requests, and tracing entity & data-store blast radius.',
     showInHeader: true,
   },
   {
@@ -44,7 +44,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Docs',
     title: `Documentation & CLI Reference — ${BRAND.name}`,
     description:
-      'Complete technical manual for the cqrslens CLI: command-line flags, .cqrslens.json rule configuration, output schemas, dual analysis engines, and deterministic CI exit codes.',
+      `Complete technical manual for ${BRAND.name} (${BRAND.cliBinary} CLI): command-line flags, .cqrslens.json rule configuration, output schemas, dual analysis engines, modeling/TDD checks, and deterministic CI exit codes.`,
     showInHeader: true,
   },
   {
@@ -52,7 +52,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Rules',
     title: `Static Architecture Rules Catalog — ${BRAND.name}`,
     description:
-      'Reference specification for all 11 static CQRS and Clean Architecture checks, including default severities, .cqrslens.json overrides, and C# violation vs. fix examples.',
+      'Reference specification for all 12 static architecture and DI cycle checks, including default severities, .cqrslens.json overrides, and C# violation vs. fix examples.',
     showInHeader: true,
   },
   {
@@ -60,7 +60,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Integrations',
     title: `MCP Agents & CI/CD Integrations — ${BRAND.name}`,
     description:
-      'Copy-paste configurations for Claude Code, Cursor, VS Code, Antigravity MCP servers, GitHub Actions sticky PR diffs, SARIF code scanning, Azure DevOps, and GitLab CI.',
+      'Copy-paste setups for Claude Code, Cursor, VS Code, Antigravity (14-tool MCP server), GitHub Actions sticky PR diffs, SARIF code scanning, Azure DevOps, and GitLab CI.',
     showInHeader: true,
   },
   {
@@ -76,7 +76,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Changelog',
     title: `Changelog — ${BRAND.name} (${BRAND.nugetPackage} Releases)`,
     description:
-      'Chronological release notes across CqrsLens CLI engines, static architecture checks, offline SVG reports, SARIF baselines, and Model Context Protocol tools.',
+      `Chronological release notes across ${BRAND.name} (${BRAND.nugetPackage}) CLI engines, static architecture checks, offline SVG reports, SARIF baselines, and Model Context Protocol tools.`,
     showInHeader: true,
   },
   {
@@ -84,7 +84,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Roadmap',
     title: `Roadmap — ${BRAND.name} Architecture Direction`,
     description:
-      'Mirrors ROADMAP.md in the CqrsLens repository: shipped milestones through v1.1.0 and unscheduled ideas such as F# project support.',
+      `Mirrors ROADMAP.md in the ${BRAND.codename} repository: shipped capabilities, universal .NET cartography, closed-loop TDD modeling, and unscheduled ideas such as F# project support.`,
     showInHeader: true,
   },
 ] as const;
@@ -98,31 +98,31 @@ export const DOC_SECTION_ROUTES: ReadonlyArray<{
     slug: 'overview',
     title: `Overview & Concepts — ${BRAND.name} Docs`,
     description:
-      'How static compiler-free .NET cartography works across Clean Architecture layers, CQRS vertical slices, and EF Core DbContexts.',
+      'How static compiler-free .NET cartography works across Layered, Minimal API, MVC, gRPC, Blazor, Workers, Clean Architecture, CQRS vertical slices, and universal data stores.',
   },
   {
     slug: 'installation',
     title: `Installation & Requirements — ${BRAND.name} Docs`,
     description:
-      'Install CqrsLens globally or as a local .NET 8+ tool manifest (.config/dotnet-tools.json) for reproducible team and CI builds.',
+      `Install ${BRAND.name} (${BRAND.nugetPackage}) globally or as a local .NET 8+ tool manifest (.config/dotnet-tools.json) for reproducible team and CI builds.`,
   },
   {
     slug: 'cli-reference',
     title: `CLI Flags & Arguments — ${BRAND.name} Docs`,
     description:
-      'Complete reference for cqrslens command-line options: --format, --render, --slice, --analysis, --export-svg, --export-mermaid, --strict, --diff, --baseline, --ascii, and --mcp.',
+      'Complete reference for cqrslens command-line options: --format, --render, --view, --focus, --exclude-tests, --slice, --proposal, --impact, --draft-slice, --slice-design, --tdd-check, --analysis, --export-svg, --export-mermaid, --strict, --diff, --baseline, --ascii, and --mcp.',
   },
   {
     slug: 'configuration',
     title: `.cqrslens.json Configuration — ${BRAND.name} Docs`,
     description:
-      'Configure rule severities, custom CQRS marker interfaces, excluded project globs, and baseline paths in .cqrslens.json.',
+      'Configure rule severities (12 static rules), custom CQRS marker interfaces, excluded project globs, and layer overrides in .cqrslens.json.',
   },
   {
     slug: 'output-formats',
     title: `Output Formats & Schemas — ${BRAND.name} Docs`,
     description:
-      'Detailed specification for ARCHITECTURE.md (Mermaid & sequence diagrams), zero-JS ARCHITECTURE.html (--render svg), ARCHITECTURE.json, standalone SVG/Mermaid exports, agent DNA, and SARIF 2.1.0.',
+      'Detailed specification for ARCHITECTURE.md (System Landscape, Direct Flows & Operation Sequences, CQRS & ER diagrams), zero-JS or interactive ARCHITECTURE.html, ARCHITECTURE.json (with systemEntrypoints, integrationFlows, dataStores), standalone SVG/Mermaid exports, agent DNA, and SARIF 2.1.0.',
   },
   {
     slug: 'analysis-engines',
@@ -134,7 +134,7 @@ export const DOC_SECTION_ROUTES: ReadonlyArray<{
     slug: 'exit-codes',
     title: `Exit Codes & Baselines — ${BRAND.name} Docs`,
     description:
-      'Deterministic CLI exit codes (0–4), line-number-independent baseline matching, and CI failure semantics.',
+      'Deterministic CLI exit codes (0–5), line-number-independent baseline matching, and CI failure semantics.',
   },
   {
     slug: 'troubleshooting',

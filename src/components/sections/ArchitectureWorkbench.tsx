@@ -529,34 +529,32 @@ Written: samples/SampleShop/ARCHITECTURE.html (zero-JS SVG)`}
                   <code className="font-editorial-mono text-xs whitespace-nowrap">
                     {BRAND.cliBinary} . --mcp
                   </code>{' '}
-                  so Claude Code, Cursor, or Antigravity queries 7 read-only structural tools
+                  so Claude Code, Cursor, or Antigravity queries 14 read-only structural tools
                   instead of grepping hundreds of files.
                 </p>
                 <ul className="m-0 list-none space-y-2.5 p-0 text-sm">
                   <li className="border-l-2 border-[var(--color-text-primary)] pl-3">
                     <strong className="block font-editorial-mono text-xs text-[var(--color-text-primary)]">
-                      get_architecture_dna
+                      get_architecture_dna · get_system_overview
                     </strong>
                     <span className="font-editorial-sans text-[0.8125rem] text-[var(--color-text-secondary)]">
-                      Compact layer topology, CQRS conventions, DbContexts, and slice counts.
+                      Detected architecture styles, system entrypoints, integration flows, and data stores.
                     </span>
                   </li>
                   <li className="border-l-2 border-[var(--color-border-strong)] pl-3">
                     <strong className="block font-editorial-mono text-xs text-[var(--color-text-primary)]">
-                      trace_slice · trace_entity_impact · trace_request_impact
+                      trace_slice · trace_entity_impact · analyze_change_impact
                     </strong>
                     <span className="font-editorial-sans text-[0.8125rem] text-[var(--color-text-secondary)]">
-                      End-to-end File:Line slices, EF entity blast radius, DI-resolved DbContext
-                      edges, and direct handler service calls.
+                      End-to-end File:Line slices, entity &amp; store blast radius, and DI-resolved service calls.
                     </span>
                   </li>
                   <li className="border-l-2 border-[var(--color-border-strong)] pl-3">
                     <strong className="block font-editorial-mono text-xs text-[var(--color-text-primary)]">
-                      verify_claim · check_architecture · diff_architecture
+                      verify_claim · check_architecture · verify_tdd_cycle
                     </strong>
                     <span className="font-editorial-sans text-[0.8125rem] text-[var(--color-text-secondary)]">
-                      Fail-closed design claim verification, filtered/project-grouped checks across
-                      11 rules, and branch-vs-snapshot diffs.
+                      Fail-closed claim verification, 12 static rules, slice design checks, and TRX TDD gating.
                     </span>
                   </li>
                 </ul>

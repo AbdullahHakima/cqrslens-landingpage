@@ -127,7 +127,7 @@ ${BRAND.cliBinary} . --slice CreateOrder`,
 ------------------------------------------------------
 Scanner               text · zero MSBuild calls
 Outputs Written       ARCHITECTURE.md, ARCHITECTURE.html (inline SVG)
-Checks Evaluated      11 static rules (exit code 0)`,
+Checks Evaluated      12 static rules (exit code 0)`,
         secondaryWrap: false,
       };
     }
@@ -403,7 +403,7 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
                   </span>
                   <div className="sm:col-span-10">
                     <h3 className="m-0 font-editorial-sans text-base font-medium text-balance text-[var(--color-text-primary)]">
-                      Review the 11 Static Check Findings
+                      Review the 12 Static Check Findings
                     </h3>
                     <p className="mt-1.5 mb-0 max-w-[36rem] font-editorial-sans text-sm leading-[1.6] text-[var(--color-text-secondary)]">
                       Inspect any <code className="font-editorial-mono text-xs">MissingHandler</code>,{' '}

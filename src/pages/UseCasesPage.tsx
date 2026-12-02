@@ -42,7 +42,7 @@ ${BRAND.cliBinary} . --slice ProcessSettlementCommand`,
     problem:
       'When asked to modify a vertical slice, LLM coding agents spend thousands of tokens running sequential grep and file-read calls across Controllers, Application folders, Validators, and DbContexts—and frequently forget pipeline validators or domain event subscribers.',
     outcome:
-      'Serving cqrslens over stdio (--mcp) gives the agent seven read-only structural tools. trace_slice and trace_request_impact expose File:Line coordinates, DI-resolved DbContexts, and service calls, verify_claim settles design assertions, and check_architecture runs all 11 static rules.',
+      'Serving cqrslens over stdio (--mcp) gives the agent 14 read-only structural tools. get_system_overview, trace_slice, and trace_request_impact expose File:Line coordinates, DI-resolved DbContexts, and service calls; verify_claim settles assertions; check_architecture runs all 12 static rules.',
     commandLabel: 'MCP Agent Loop',
     commandSnippet: `# Register stdio server once at repo root
 claude mcp add cqrslens -- ${BRAND.cliBinary} . --mcp
@@ -70,7 +70,7 @@ ${BRAND.cliBinary} src --write-baseline cqrslens-baseline.json
 # Gate every PR without compiling
 ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
     linkTo: '/rules',
-    linkLabel: 'Browse all 11 static rules',
+    linkLabel: 'Browse all 12 static rules',
   },
   {
     id: 'ef-core-blast-radius',

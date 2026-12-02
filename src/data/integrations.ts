@@ -29,10 +29,11 @@ export const MCP_TOOLS: readonly McpToolDoc[] = [
     name: 'get_architecture_dna',
     signature: 'get_architecture_dna(path?, analysis?, includeIndex?)',
     purpose:
-      'Returns a compact Architectural DNA summary: layer & project topology, CQRS conventions (mediator library, handler layout, active pipeline behaviors), and EF Core DbContexts. Set includeIndex: true only when you need the full one-line index of every slice.',
+      'Returns a compact Architectural DNA summary for any .NET codebase: detected architectureStyles, layer & project topology, direct entrypoint and integration flow counts, DbContexts plus non-EF Data Stores, and CQRS conventions when present.',
     whenAgentCallsIt:
-      'First tool call in a new session so the agent understands layer rules and naming conventions before creating or editing files.',
+      'First tool call in a new session so the agent understands layer rules and conventions before creating or editing files.',
     sampleResponse: `Solution: OrderingService (4 projects · text scanner)
+Styles: Clean Architecture, CQRS / Mediator, Minimal API
 Layers:
   Domain         -> Ordering.Domain
   Application    -> Ordering.Application (MediatR + FluentValidation)
@@ -43,6 +44,18 @@ Slices (24 total):
   [CMD] CreateOrderCommand -> CreateOrderCommandHandler (Valid: CreateOrderCommandValidator)
   [CMD] CancelOrderCommand -> CancelOrderCommandHandler (Valid: CancelOrderCommandValidator)
   [QRY] GetOrderByIdQuery  -> GetOrderByIdQueryHandler  (AsNoTracking)`,
+  },
+  {
+    name: 'get_system_overview',
+    signature: 'get_system_overview(path?, analysis?, service?, includeTests?)',
+    purpose:
+      'Big-picture solution overview: runtime service roles (Api, Worker, Ui, Orchestrator, Library), detected stack, cross-service integration flows, CQRS + direct/gRPC/Blazor/Razor/worker/consumer entrypoints, and uncovered blind spots.',
+    whenAgentCallsIt:
+      'When orienting across multi-service solutions, .NET Aspire topologies, or non-MediatR codebases.',
+    sampleResponse: `# System Overview — \`eShop\`
+- **Projects**: 28 · **Entrypoints**: 81 (HTTP, gRPC, Blazor, Workers, Consumers)
+- **Integration Flows**: 36 (Aspire, IntegrationEvents, HTTP, gRPC, SharedDbContext)
+- **Data Stores**: 7 (EF Core, Redis, ADO.NET)`,
   },
   {
     name: 'trace_slice',
@@ -100,9 +113,9 @@ Slices (24 total):
     name: 'check_architecture',
     signature: 'check_architecture(rules?, severity?, target?, groupBy?, limit?, path?, analysis?)',
     purpose:
-      'Runs the 11 CqrsLens static architecture rules and returns active findings with File:Line locations. Filter by rule codes, severity, or target scope, or set groupBy: "project" to see per-module counts first.',
+      'Runs all 12 static architecture and DI cycle rules (including CircularServiceDependency) and returns active findings with File:Line locations. Filter by rule codes, severity, or target scope, or set groupBy: "project" first.',
     whenAgentCallsIt:
-      'Immediately after generating a new vertical slice so the agent self-corrects missing validators, orphan notifications, or layer violations before finishing.',
+      'Immediately after generating a new slice so the agent self-corrects missing validators, DI cycles, or layer violations before finishing.',
     sampleResponse: `# CqrsLens Architecture Checks — \`OrderingService\`
 - **Filters**: severity=warning
 - **Matching findings**: 1
@@ -146,6 +159,85 @@ evidence: 2 fact(s)
 - **New findings**: 0
 - **Resolved findings**: 1`,
   },
+  {
+    name: 'evaluate_architecture_proposal',
+    signature: 'evaluate_architecture_proposal(projects?, references?, path?, analysis?)',
+    purpose:
+      'Overlays proposed projects and reference additions/removals onto the scanned .csproj topology, detecting transitive layer violations, cycles, conditional MSBuild warnings, coupling metrics (Ca, Ce, I), and blast radius.',
+    whenAgentCallsIt:
+      'Before creating a new project or adding a ProjectReference between modules.',
+    sampleResponse: `{
+  "status": "conflicts",
+  "findings": [
+    { "code": "ApplicationLayerViolation", "severity": "error" },
+    { "code": "CircularProjectDependency", "dependencyPath": ["App", "Infra", "App"] }
+  ]
+}`,
+  },
+  {
+    name: 'analyze_change_impact',
+    signature: 'analyze_change_impact(target, targetKind?, maxDepth?, path?, analysis?)',
+    purpose:
+      'Traces bounded bidirectional dependency impact across projects, entrypoints, integration events, CQRS slices, DI services, DbContexts, non-EF data stores, entities, and static test references.',
+    whenAgentCallsIt:
+      'Before modifying a shared entity, data store, service contract, or public API route.',
+    sampleResponse: `{
+  "status": "analyzed",
+  "affectedProjects": ["Ordering.Api", "Ordering.Application", "Ordering.Domain", "Ordering.Infrastructure"],
+  "uncoveredHotspots": [],
+  "blindSpots": []
+}`,
+  },
+  {
+    name: 'draft_slice_design',
+    signature: 'draft_slice_design(request, path?, analysis?)',
+    purpose:
+      'Drafts a schema-valid v1 SliceDesign JSON from static scan facts for any CQRS request or universal target (Endpoint, Grpc, Worker, Consumer, Service), surfacing gaps and open questions.',
+    whenAgentCallsIt:
+      'When establishing a machine-checkable slice contract from an existing handler or endpoint.',
+    sampleResponse: `{
+  "status": "drafted",
+  "design": { "schemaVersion": 1, "kind": "Command", "request": "CancelOrderCommand" }
+}`,
+  },
+  {
+    name: 'plan_slice_tests',
+    signature: 'plan_slice_tests(request, scenarios, path?, analysis?)',
+    purpose:
+      'Combines Given/When/Then scenarios with the scanned slice to return payload fields, collaborators with recommended test doubles, active behaviors, test projects, discovered tests, and Red/Green/Refactor steps.',
+    whenAgentCallsIt:
+      'Before writing the first failing test in a TDD workflow.',
+    sampleResponse: `{
+  "status": "existing",
+  "collaborators": [{ "declaredType": "IOrderRepository", "resolvedType": "OrderRepository", "recommendedDouble": "real-or-test-container" }]
+}`,
+  },
+  {
+    name: 'verify_slice_design',
+    signature: 'verify_slice_design(design, path?, analysis?)',
+    purpose:
+      'Compares a versioned SliceDesign JSON (properties, publishes, dispatches, persistence, dependencies, forbiddenDependencies, endpoint/trigger) against a fresh static scan.',
+    whenAgentCallsIt:
+      'To confirm an implementation satisfies its agreed structural contract and forbidden dependency rules.',
+    sampleResponse: `{
+  "status": "matched",
+  "checks": [{ "field": "persistence.dbContexts", "status": "matched" }, { "field": "forbiddenDependencies", "status": "matched" }]
+}`,
+  },
+  {
+    name: 'verify_tdd_cycle',
+    signature: 'verify_tdd_cycle(design, testResultsPath?, path?, analysis?)',
+    purpose:
+      'Evaluates the fail-closed TDD phase (spec_draft, red, green_incomplete, verified, drifted, inconclusive) across CQRS and universal kinds using fresh design checks, slice checks, static test discovery, and optional .trx results.',
+    whenAgentCallsIt:
+      'After running dotnet test --logger trx to gate completion on verified green tests and zero slice drift.',
+    sampleResponse: `{
+  "phase": "verified",
+  "designStatus": "matched",
+  "runtimePassed": 9,
+  "runtimeFailed": 0
+}`,
+  },
 ] as const;
 
 export const AGENT_RECIPES: readonly AgentClientRecipe[] = [
@@ -173,7 +265,7 @@ claude mcp add cqrslens -- ${BRAND.cliBinary} . --mcp
     name: 'Cursor',
     configPath: '.cursor/mcp.json',
     summary:
-      'Commit a workspace MCP configuration in .cursor/mcp.json so Composer and Agent mode automatically load all seven read-only architecture tools.',
+      'Commit a workspace MCP configuration in .cursor/mcp.json so Composer and Agent mode automatically load all 14 read-only architecture tools.',
     snippet: `{
   "mcpServers": {
     "cqrslens": {

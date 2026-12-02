@@ -1,22 +1,21 @@
 /**
- * Centralized brand identity & technical artifact configuration.
+ * Centralized brand identity & technical coordinates configuration.
  *
- * NOTE: "NOCTUA" is a placeholder brand identity paired with the Owl centerpiece.
- * "CqrsLens" / "cqrslens" remains the active NuGet package & CLI development codename
- * so all install commands and repository links work immediately.
- * Update `name` and `heroLines` here to rename the entire site in one place.
+ * Official Name: Noctua (Athene noctua — Little Owl).
+ * Codename / Repo / Package / CLI: `cqrslens` / `CqrsLens` (`github.com/AbdullahHakima/cqrslens`).
+ * Kept stable across NuGet (`CqrsLens`), the CLI binary (`cqrslens`), and GitHub Actions.
  */
 export const BRAND = {
-  /** Placeholder display name — change here once final tool name is chosen */
+  /** Official product & tool name */
   name: 'Noctua',
-  isPlaceholderName: true,
+  codename: 'cqrslens',
 
   /** Two-line stepped-pixel display headline in the hero */
   heroLines: ['NOCTUA', 'CODE MAP'] as const,
 
   /** Concise hero value proposition */
   heroSummary:
-    'Maps your .NET and CQRS codebase without building it. Every command, handler, validator, and layer drawn.',
+    'Maps any .NET codebase without building it — layers, entrypoints, data stores, CQRS slices, and architecture checks.',
 
   /** Concise footer architectural tagline */
   footerTagline: 'See the architecture behind your .NET code.',
@@ -32,7 +31,7 @@ export const BRAND = {
   installCommand: 'dotnet tool install -g CqrsLens',
 
   /** External & canonical links */
-  siteUrl: 'https://noctua.is-a.dev',
+  siteUrl: 'https://noctua-map.pages.dev',
   githubUrl: 'https://github.com/AbdullahHakima/cqrslens',
   githubDisplay: 'github.com/AbdullahHakima/cqrslens',
   githubReadmeUrl: 'https://github.com/AbdullahHakima/cqrslens#readme',

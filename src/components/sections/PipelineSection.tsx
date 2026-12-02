@@ -17,10 +17,10 @@ const STAGES = [
   },
   {
     step: '3',
-    title: 'Convention & Marker Detection',
+    title: 'Convention & Entrypoint Detection',
     detail:
-      'Recognizes MediatR, martinothamar/Mediator, and Wolverine conventions automatically, plus custom marker interface roots.',
-    artifact: 'Requests, Handlers, Validators',
+      'Auto-detects architecture styles, HTTP/gRPC/Blazor/Worker/Consumer entrypoints, MediatR, Mediator, Wolverine, and custom markers.',
+    artifact: 'Entrypoints, Requests, Handlers',
   },
   {
     step: '4',
@@ -31,10 +31,10 @@ const STAGES = [
   },
   {
     step: '5',
-    title: 'DI, Service-Call & EF Core Modeler',
+    title: 'DI, Service-Call & Data Store Modeler',
     detail:
-      'Resolves IDbContext abstractions through DI, tracks handler service calls and Send/Publish dispatches, and models EF Core ER schemas.',
-    artifact: 'Resolved Edges & ER Schemas',
+      'Resolves DI abstractions, service calls, cross-service integration flows, EF Core ER schemas, and 10+ non-EF DataStores.',
+    artifact: 'Resolved Edges & Data Stores',
   },
   {
     step: '6',
@@ -173,8 +173,9 @@ export const PipelineSection: React.FC = () => (
           </div>
 
           <p className="mt-4 mb-0 max-w-[30rem] font-editorial-sans text-[0.8125rem] text-[var(--color-text-muted)]">
-            Auto-detects MediatR, martinothamar/Mediator, Wolverine, FluentValidation,
-            FastEndpoints, and EF Core.
+            Auto-detects Layered, MVC, Minimal APIs, gRPC, Blazor, Workers, MediatR,
+            Mediator, Wolverine, FluentValidation, FastEndpoints, EF Core, Dapper, Linq2Db, Redis,
+            and MongoDB.
           </p>
         </div>
 

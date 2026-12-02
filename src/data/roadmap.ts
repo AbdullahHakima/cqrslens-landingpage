@@ -17,6 +17,35 @@ export interface RoadmapItem {
 }
 
 export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
+  // On main (post-v1.1.0)
+  {
+    id: 'universal-dotnet-architecture',
+    horizon: 'next',
+    area: 'Engine',
+    title: 'Universal .NET Architecture Styles, Direct Flows & CircularServiceDependency',
+    summary:
+      'Detects Layered, MVC, Minimal APIs, gRPC, Blazor, Razor, Workers, Event-Driven, Microservices, and CQRS styles; emits Direct Flows and Mediator-free Operation Sequences; and catches production DI constructor cycles.',
+    deliverable: 'Landed on main (post-v1.1.0)',
+  },
+  {
+    id: 'system-overview-and-datastores',
+    horizon: 'next',
+    area: 'Visualization',
+    title: 'System Overview, C4 Landscape, Integration Flows & 10+ DataStores',
+    summary:
+      'Maps HTTP/gRPC/Blazor/Worker/Consumer entrypoints, Aspire & IntegrationEvent flows, `--view overview` / `--focus`, and universal persistence (`Linq2Db`, `Dapper`, `MongoDB`, `Redis`, `NHibernate`, `ADO.NET`, `Cosmos DB`, `Marten`/`RavenDB`).',
+    deliverable: 'Landed on main (post-v1.1.0)',
+  },
+  {
+    id: 'modeling-and-closed-loop-tdd',
+    horizon: 'next',
+    area: 'Agents & IDE',
+    title: 'Architecture Proposals, Bidirectional Impact & Closed-Loop TDD (14 MCP Tools)',
+    summary:
+      'Adds `--proposal`, `--impact`, `--draft-slice`, `--slice-design`, `--tdd-check` with `.trx` verification across CQRS and universal targets, plus 14 read-only MCP tools, 3 prompts, and `McpPathGuard` confinement.',
+    deliverable: 'Landed on main (post-v1.1.0)',
+  },
+
   // Shipped Foundation (through v1.1.0)
   {
     id: 'di-resolved-and-service-calls',

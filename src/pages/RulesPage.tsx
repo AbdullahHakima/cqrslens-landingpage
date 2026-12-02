@@ -98,7 +98,7 @@ export const RulesPage: React.FC = () => {
       <PageMasthead
         pixelLines={['RULES']}
         srTitle={`Static Architecture Rules Catalog — ${BRAND.name}`}
-        summary="Specification for all eleven deterministic CQRS and Clean Architecture checks. Every rule has a stable anchor URL for SARIF diagnostics, .cqrslens.json severity tuning, and C# violation vs. resolution patterns."
+        summary="Specification for all twelve deterministic .NET architecture, DI cycle, and CQRS checks. Every rule has a stable anchor URL for SARIF diagnostics, .cqrslens.json severity tuning, and C# violation vs. resolution patterns."
         aside={
           <Link to="/docs/configuration" className="link-quiet">
             <span>Configure .cqrslens.json</span>
@@ -193,7 +193,7 @@ export const RulesPage: React.FC = () => {
               No rules matched "{query}"
             </h2>
             <p className="mt-2 mb-5 font-editorial-sans text-sm text-[var(--color-text-secondary)]">
-              Reset the search filter or severity selection to view all 11 static checks.
+              Reset the search filter or severity selection to view all 12 static checks.
             </p>
             <button
               type="button"

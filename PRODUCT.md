@@ -1,19 +1,20 @@
 # Product Context
 
 ## Product
-- **Placeholder Brand Name:** `NOCTUA` (Centralized in `src/config/brand.ts` — `CqrsLens` is strictly the development/CLI package codename and repository slug, not the final brand identity).
-- **Tagline:** Static architecture cartography for .NET & CQRS codebases.
-- **Repository:** `https://github.com/AbdullahHakima/cqrslens`
-- **Package / CLI (current technical artifact):** `dotnet tool install -g CqrsLens` (`v1.1.0` on NuGet).
+- **Official Product Name:** `Noctua` (*Athene noctua* — Little Owl), centralized in `src/config/brand.ts`.
+- **Codename / Package / CLI Binary:** `cqrslens` (`CqrsLens` on NuGet, `cqrslens` executable, `https://github.com/AbdullahHakima/cqrslens`) — kept stable for backwards compatibility.
+- **Website:** `https://noctua-map.pages.dev`
+- **Tagline:** Architectural intelligence for any .NET codebase — drawn without building.
+- **Package / CLI:** `dotnet tool install -g CqrsLens` (`v1.1.0` on NuGet).
 
 ## Audience
-- Senior .NET backend engineers, software architects, tech leads inheriting unfamiliar MediatR / Mediator / Wolverine + Clean Architecture solutions, and engineering teams wiring AI coding agents (`--mcp`, `--format agent`) and strict CI architecture gates (`--strict`, `--diff`, SARIF).
+- Senior .NET backend engineers, software architects, tech leads inheriting unfamiliar .NET codebases (Layered / N-Tier, MVC, Minimal APIs, gRPC, Blazor, Workers, Clean Architecture, Event-Driven, Microservices, MediatR / Mediator / Wolverine), and engineering teams wiring AI coding agents (`--mcp`, `--format agent`), closed-loop TDD checks, and strict CI architecture gates (`--strict`, `--diff`, SARIF).
 
 ## Core Value Proposition
 1. **Zero-Build Static Analysis:** Reads `.csproj` and `.cs` source files directly without `dotnet restore` or `dotnet build` — mapping incomplete or broken solutions without waiting for a compiler.
-2. **Full Vertical-Slice & Layer Cartography:** Maps Clean Architecture layers, project dependency graphs, endpoint → request → handler flows, per-request sequence diagrams, pipeline behavior chains (in registered order), Commands & Queries → Handlers → FluentValidation/FastEndpoints Validators → EF Core `DbContext` ER diagrams (including DI-resolved `IDbContext` abstractions and direct handler service calls) → Domain Event fan-out (`INotification` / `IDomainEvent`), and dispatch call sites.
-3. **Canonical Offline Reports & AI Agent DNA:** Outputs `ARCHITECTURE.md` (Mermaid), zero-JS offline `ARCHITECTURE.html` (`--render svg`), deterministic `ARCHITECTURE.json` (including `resolvedEdges` and `serviceCallEdges`), `--slice` vertical traces, `--format agent`, standalone SVG/Mermaid diagrams (`--export-svg`, `--export-mermaid`), and a 7-tool read-only Model Context Protocol server (`--mcp`: `get_architecture_dna`, `trace_slice`, `trace_entity_impact`, `trace_request_impact`, `check_architecture`, `verify_claim`, `diff_architecture`).
-4. **Deterministic CI Guardrails:** 11 architecture rules (`MissingHandler`, `MultipleHandlers`, `LayerViolation`, `ApplicationLayerViolation`, `CircularProjectDependency`, `CommandWithoutValidator`, `OrphanValidator`, `OrphanNotification`, `UnreachableRequest`, `UnpublishedNotification`, `AmbiguousProjectName`) with baselines, PR sticky diffs, and SARIF 2.1.0 export (`--sarif FILE`). Layer rules warn by default and become errors only when a layer model is asserted; explicit rule configuration always wins.
+2. **Universal .NET & Vertical-Slice Cartography:** Automatically detects `architectureStyles`, C4 System Landscape, `SystemEntrypoints` (HTTP, gRPC, Blazor, Razor Pages, Workers, Consumers), cross-service `IntegrationFlows`, universal `DataStores` (EF Core, EF6, Linq2Db, Dapper, MongoDB, NHibernate, ADO.NET, Redis, Cosmos DB, Marten/RavenDB), Clean Architecture layers, Direct Flows & Operation Sequences, plus full CQRS vertical slices, pipeline behavior chains, and Domain Event fan-outs.
+3. **Canonical Offline Reports, Modeling & 14-Tool MCP Server:** Outputs `ARCHITECTURE.md` (Mermaid), interactive or zero-JS offline `ARCHITECTURE.html` (`--render svg` / `--render interactive`), deterministic `ARCHITECTURE.json`, `--view overview`, `--focus`, `--proposal`, `--impact`, `--draft-slice`, `--slice-design`, `--tdd-check`, `--format agent`, standalone SVG/Mermaid diagrams, and a 14-tool read-only Model Context Protocol server (`--mcp`).
+4. **Deterministic CI Guardrails:** 12 static architecture checks (`MissingHandler`, `MultipleHandlers`, `LayerViolation`, `ApplicationLayerViolation`, `CircularProjectDependency`, `CircularServiceDependency`, `CommandWithoutValidator`, `OrphanValidator`, `OrphanNotification`, `UnreachableRequest`, `UnpublishedNotification`, `AmbiguousProjectName`) with baselines, PR sticky diffs, and SARIF 2.1.0 export (`--sarif FILE`). Layer rules warn by default and become errors only when a layer model is asserted; explicit rule configuration always wins.
 
 ## Aesthetic & Brand Direction
 - **Hero Centerpiece:** Real-time 3D WebGL sculptural **Owl** rendered through a custom 3-regime horizontal scanline + pixel-block halftone GLSL post-processing shader (inspired by Kate Loseva's *Pixel AI Agent Hero* editorial craft).

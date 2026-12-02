@@ -158,6 +158,27 @@ public interface IShopDbContext
 Inventory.Application -> Shared.IntegrationEvents`,
   },
   {
+    id: 'CircularServiceDependency',
+    severity: 'warning',
+    category: 'Clean Architecture Layers',
+    summary:
+      'Two or more production DI services form a constructor-injected dependency cycle.',
+    rationale:
+      'Unambiguous constructor cycles across production services fail at runtime when the DI container resolves the graph (throwing InvalidOperationException or overflowing stack initialization). Noctua excludes test projects and stays silent on acyclic graphs.',
+    configSnippet: `{
+  "rules": {
+    "CircularServiceDependency": "warning"
+  }
+}`,
+    violationTitle: 'OrderPricingService and DiscountService mutually inject each other',
+    violationCode: `public sealed class OrderPricingService(DiscountService discounts) { /* ... */ }
+public sealed class DiscountService(OrderPricingService pricing) { /* ... */ }`,
+    resolutionTitle: 'Extract a shared policy or inner calculator so service dependencies stay acyclic',
+    resolutionCode: `public sealed class PriceRuleCalculator { /* leaf domain rules */ }
+public sealed class OrderPricingService(PriceRuleCalculator rules, DiscountService discounts) { /* ... */ }
+public sealed class DiscountService(PriceRuleCalculator rules) { /* ... */ }`,
+  },
+  {
     id: 'CommandWithoutValidator',
     severity: 'warning',
     category: 'Validation & Hygiene',

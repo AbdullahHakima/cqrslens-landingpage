@@ -1,24 +1,26 @@
-# Noctua — Multi-Page Website & Interactive Architecture Explorer
+# Noctua — Official Website & Interactive Architecture Explorer
 
 Built from scratch with **Vite 6**, **React 19**, **TypeScript 5.8**, **Tailwind CSS v4**, **Three.js (WebGL2 + custom GLSL post-processing)**, **UI Skills**, and **Impeccable**.
 
-## Placeholder Brand Identity Seam
+**Live Website:** [https://noctua-map.pages.dev](https://noctua-map.pages.dev) · **CLI & Engine Repo:** [`AbdullahHakima/cqrslens`](https://github.com/AbdullahHakima/cqrslens)
 
-`CqrsLens` / `cqrslens` is the active NuGet package and CLI development codename (`https://github.com/AbdullahHakima/cqrslens`). The visual brand identity uses **`Noctua`** (*Athene noctua* — Little Owl) as a clean placeholder paired with the real-time 3D Owl hero centerpiece.
+## Brand & Naming (Noctua & `cqrslens`)
 
-To update the final product name across the stepped-pixel wordmarks, navigation, metadata, and colophon, edit **`src/config/brand.ts`**.
+- **Tool / Product Name:** **Noctua** (*Athene noctua* — Little Owl), paired with the real-time 3D Owl hero centerpiece.
+- **Codename / Repository / NuGet Package / CLI Binary:** **`cqrslens`** (`CqrsLens` on NuGet, `cqrslens` CLI executable, `https://github.com/AbdullahHakima/cqrslens`) — kept stable for backwards compatibility across installs, CI workflows, and MCP configs.
+- Centralized brand and technical coordinates live in **`src/config/brand.ts`**.
 
 ## Multi-Page Routes & Editable Content Modules
 
 Every route ships both client-side navigation and build-time static HTML entry points (`dist/<route>.html` + `dist/<route>/index.html` + `dist/404.html`) with route-specific Open Graph and canonical metadata:
 
-- `/` — Flagship landing page with real-time 3D WebGL Owl hero, interactive workbench, 6-stage pipeline, check preview, and corpus benchmarks (`src/pages/HomePage.tsx`)
+- `/` — Flagship landing page with real-time 3D WebGL Owl hero, interactive workbench, 6-stage pipeline, 12-rule checks preview, and corpus benchmarks (`src/pages/HomePage.tsx`)
 - `/quickstart` — Interactive 60-second stack configurator for local maps, MCP agents, and CI gates (`src/pages/QuickstartPage.tsx`)
-- `/features` — Vertical-slice & EF Core cartography, five deterministic outputs, and tool comparison matrix vs. NetArchTest / ArchUnitNET / Roslyn / NDepend (`src/pages/FeaturesPage.tsx`)
-- `/use-cases` — Four scenario blueprints for inherited monorepos, AI coding agents, incremental PR baselines, and EF Core blast radius (`src/pages/UseCasesPage.tsx`)
+- `/features` — Universal .NET + vertical-slice & EF Core cartography, five deterministic outputs, and tool comparison matrix vs. NetArchTest / ArchUnitNET / Roslyn / NDepend (`src/pages/FeaturesPage.tsx`)
+- `/use-cases` — Four scenario blueprints for inherited monorepos, AI coding agents, incremental PR baselines, and entity blast radius (`src/pages/UseCasesPage.tsx`)
 - `/docs` & `/docs/:section` — Technical reference manual with sticky chapter rail, parameter tables, `.cqrslens.json` schema, and exit codes (`src/pages/DocsPage.tsx`, `src/data/docs.ts`)
-- `/rules` — Searchable 11-rule static checks catalog with `#RuleId` SARIF anchors and C# violation vs. clean resolution examples (`src/pages/RulesPage.tsx`, `src/data/rules.ts`)
-- `/integrations` — Copy-paste setups for Claude Code, Cursor, VS Code Copilot, Antigravity MCP servers, GitHub Actions, Azure DevOps, and GitLab CI (`src/pages/IntegrationsPage.tsx`, `src/data/integrations.ts`)
+- `/rules` — Searchable 12-rule static checks catalog with `#RuleId` SARIF anchors and C# violation vs. clean resolution examples (`src/pages/RulesPage.tsx`, `src/data/rules.ts`)
+- `/integrations` — Copy-paste setups for Claude Code, Cursor, VS Code Copilot, Antigravity (14-tool MCP server), GitHub Actions, Azure DevOps, and GitLab CI (`src/pages/IntegrationsPage.tsx`, `src/data/integrations.ts`)
 - `/examples` — Inspectable snapshots from `jasontaylordev`, `kgrzybek`, `ardalis`, and `martinothamar` public repositories, covering 105 projects and 154 CQRS requests (`src/pages/ExamplesPage.tsx`, `src/data/examples.ts`)
 - `/changelog` — Chronological release ledger with subsystem filters (`src/pages/ChangelogPage.tsx`, `src/data/changelog.ts`)
 - `/roadmap` — Readiness-horizon roadmap wired to GitHub Issues (`src/pages/RoadmapPage.tsx`, `src/data/roadmap.ts`)
@@ -37,9 +39,9 @@ pnpm check:design  # Run Impeccable deterministic UI detector
 `pnpm build` writes a fully static site to `dist/`. The Vite build plugin in `vite.config.ts` generates:
 
 - `dist/index.html` for the landing page.
-- `dist/<route>.html` and `dist/<route>/index.html` for every top-level route and documentation section, each with route-specific title, description, canonical URL, Open Graph, and Twitter metadata.
+- `dist/<route>.html` and `dist/<route>/index.html` for every top-level route and documentation section, each with route-specific title, description, canonical URL (`https://noctua-map.pages.dev`), Open Graph, and Twitter metadata.
 - `dist/404.html`, a GitHub Pages-compatible redirect that preserves unknown paths through the `?p=` query parameter.
 
-The site uses a relative Vite base (`base: './'`) and resolves the `/cqrslens` GitHub Pages subpath at runtime. Deploy the contents of `dist/` to any static host; for GitHub Pages, publish `dist/` at the repository path configured in `src/config/brand.ts` (`siteUrl`). No server-side runtime is required.
+The site uses a relative Vite base (`base: './'`) and resolves the `/cqrslens` GitHub Pages subpath when hosted under a project subpath. Deploy `dist/` to Cloudflare Pages (`https://noctua-map.pages.dev`) or any static host; no server-side runtime is required.
 
 CI in `.github/workflows/ci.yml` runs `pnpm install --frozen-lockfile`, `pnpm build`, and `pnpm check:design` on pushes to `main` and on pull requests.

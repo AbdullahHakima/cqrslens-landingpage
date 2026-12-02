@@ -158,7 +158,7 @@ const COMPARISON_ROWS = [
   },
   {
     dimension: 'Built-in MCP server for AI coding agents',
-    noctua: 'Yes (7 read-only --mcp tools incl. verify_claim + --format agent)',
+    noctua: 'Yes (14 read-only --mcp tools + 3 prompts + --format agent)',
     archUnit: 'No',
     roslynAnalyzers: 'No',
     ndepend: 'No',
@@ -210,7 +210,7 @@ export const FeaturesPage: React.FC = () => {
       <PageMasthead
         pixelLines={['FEATURES']}
         srTitle={`Features & Architectural Capabilities — ${BRAND.name}`}
-        summary="Built specifically for .NET Clean Architecture and CQRS codebases. Maps every project dependency, command, query, handler, validator, pipeline behavior, DbContext entity, and domain event in a single static pass."
+        summary="Built for any .NET architecture — Layered, MVC, Minimal APIs, gRPC, Blazor, Workers, Clean Architecture, and CQRS (MediatR, Mediator, Wolverine). Maps entrypoints, universal data stores, vertical slices, proposals, and TDD checks in one static pass."
         aside={
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link to="/quickstart" className="btn-primary">
