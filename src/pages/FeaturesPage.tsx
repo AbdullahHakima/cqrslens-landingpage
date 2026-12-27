@@ -122,60 +122,32 @@ Architecture checks: 0 error(s), 2 warning(s) - see the report.`,
 
 const COMPARISON_ROWS = [
   {
-    dimension: 'Requires dotnet build / compiled DLLs?',
-    noctua: 'No — scans .csproj & .cs directly (maps broken branches)',
-    archUnit: 'Yes — runs as compiled xUnit/NUnit reflection tests',
-    roslynAnalyzers: 'Yes — runs inside csc compiler build pipeline',
-    ndepend: 'Yes — analyzes compiled assemblies & PDBs',
+    dimension: 'Best suited to',
+    noctua: 'Explore a repository and trace requests across projects.',
+    archUnit: 'Test specific rules about types, namespaces and dependencies.',
+    roslynAnalyzers: 'Give developers feedback as they edit or build C# code.',
+    ndepend: 'Explore dependencies, code metrics and changes between analyses.',
   },
   {
-    dimension: 'DI-resolved DbContext & direct service calls',
-    noctua: 'Built-in (resolvedEdges & serviceCallEdges across diagrams & MCP)',
-    archUnit: 'Manual reflection checks on types',
-    roslynAnalyzers: 'Custom syntax/semantic walker required',
-    ndepend: 'Compiled IL call graph without CQRS grouping',
+    dimension: 'Where to start',
+    noctua: 'Point cqrslens at a folder containing project and source files.',
+    archUnit: 'Write assertions in a .NET test project.',
+    roslynAnalyzers: 'Enable the relevant diagnostics in your editor or project.',
+    ndepend: 'Analyze assemblies and inspect the results in an NDepend project.',
   },
   {
-    dimension: 'End-to-end CQRS slice & validator linking',
-    noctua: 'Built-in (MediatR, Mediator, Wolverine, FluentValidation, FastEndpoints)',
-    archUnit: 'Manual C# reflection predicates per repo',
-    roslynAnalyzers: 'Custom analyzer authoring required',
-    ndepend: 'Custom CQLinq queries required',
+    dimension: 'Example question',
+    noctua: 'Which handler and DbContext does this request reach?',
+    archUnit: 'Does a domain type depend on an infrastructure namespace?',
+    roslynAnalyzers: 'Does this code comply with our configured naming rules?',
+    ndepend: 'Which types have become more complex since the baseline?',
   },
   {
-    dimension: 'EF Core DbSet, request impact & Domain Events',
-    noctua: 'Built-in (--slice, trace_entity_impact, trace_request_impact)',
-    archUnit: 'Not included',
-    roslynAnalyzers: 'Not included',
-    ndepend: 'Method call graph only (no CQRS semantics)',
-  },
-  {
-    dimension: 'Architecture & sequence diagrams (Mermaid & zero-JS SVG)',
-    noctua: 'Built-in .md, offline .html, --export-svg, --export-mermaid',
-    archUnit: 'None (pass/fail assertions only)',
-    roslynAnalyzers: 'None (compiler warnings only)',
-    ndepend: 'Desktop/HTML dependency matrices',
-  },
-  {
-    dimension: 'Built-in MCP server for AI coding agents',
-    noctua: 'Yes (14 read-only --mcp tools + 3 prompts + --format agent)',
-    archUnit: 'No',
-    roslynAnalyzers: 'No',
-    ndepend: 'No',
-  },
-  {
-    dimension: 'Line-independent legacy baseline & PR delta',
-    noctua: 'Built-in (--write-baseline & --diff)',
-    archUnit: 'Manual test exclusions',
-    roslynAnalyzers: 'EditorConfig / GlobalSuppressions.cs',
-    ndepend: 'Baseline snapshot comparison',
-  },
-  {
-    dimension: 'License & distribution',
-    noctua: 'MIT Open Source · single dotnet tool',
-    archUnit: 'MIT / Apache-2.0 NuGet test libraries',
-    roslynAnalyzers: 'Varies per analyzer package',
-    ndepend: 'Commercial per-seat & build-machine license',
+    dimension: 'For a team review',
+    noctua: 'Share Markdown diagrams, a local HTML report or a pull request diff. The MCP server has 7 tools on NuGet and 16 in the source build.',
+    archUnit: 'Run architecture assertions alongside the other tests in CI.',
+    roslynAnalyzers: 'Share diagnostic severities in .editorconfig and review build warnings.',
+    ndepend: 'Review quality gates and dependency graphs or query the NDepend MCP server.',
   },
 ] as const;
 
@@ -210,7 +182,7 @@ export const FeaturesPage: React.FC = () => {
       <PageMasthead
         pixelLines={['FEATURES']}
         srTitle={`Features & Architectural Capabilities — ${BRAND.name}`}
-        summary="Built for any .NET architecture — Layered, MVC, Minimal APIs, gRPC, Blazor, Workers, Clean Architecture, and CQRS (MediatR, Mediator, Wolverine). Maps entrypoints, universal data stores, vertical slices, proposals, and TDD checks in one static pass."
+        summary="Explore project dependencies, data models, service calls and request flows. This guide covers the source build, including features beyond NuGet v1.1.0."
         aside={
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link to="/quickstart" className="btn-primary">
@@ -726,7 +698,7 @@ export const FeaturesPage: React.FC = () => {
           <div
             role="tablist"
             aria-label="Output format representations"
-            className="mt-8 grid grid-cols-2 border-t border-l border-[var(--color-border-strong)] sm:mt-10 sm:flex sm:flex-nowrap sm:border-t-0 sm:border-b sm:border-l-0"
+            className="mt-8 grid grid-cols-2 border-t border-l border-[var(--color-border-strong)] sm:mt-10 sm:flex sm:flex-wrap sm:border-t-0 sm:border-b sm:border-l-0"
           >
             {OUTPUT_TABS.map((tab, idx) => {
               const selected = outputTab === tab.id;
@@ -800,12 +772,15 @@ export const FeaturesPage: React.FC = () => {
               id="comparison-heading"
               className="m-0 text-[clamp(1.7rem,3vw,2.4rem)] font-medium tracking-[-0.025em] leading-[1.16] text-balance text-[var(--color-text-primary)]"
             >
-              How {BRAND.name} compares to .NET architecture test libraries and analyzers.
+              Which tool fits the question?
             </h2>
             <p className="mt-3 mb-0 font-editorial-sans text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-              NetArchTest, ArchUnitNET, Roslyn analyzers, and NDepend solve overlapping problems at
-              different points in the build lifecycle. Many teams pair {BRAND.name} for zero-build
-              CQRS cartography, PR diagrams, and MCP agents alongside unit-level type assertions.
+              You can use a Noctua report to find a dependency, then test the rule you want to keep.
+              Compare the workflows in the guides for{' '}
+              <a href="https://github.com/BenMorris/NetArchTest">NetArchTest</a>,{' '}
+              <a href="https://github.com/TNG/ArchUnitNET">ArchUnitNET</a>,{' '}
+              <a href="https://learn.microsoft.com/en-us/visualstudio/code-quality/roslyn-analyzers-overview">Roslyn analyzers</a>{' '}
+              and <a href="https://www.ndepend.com/docs/mcp-server">NDepend</a>.
             </p>
           </div>
 

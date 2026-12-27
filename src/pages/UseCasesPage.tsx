@@ -37,21 +37,21 @@ ${BRAND.cliBinary} . --slice ProcessSettlementCommand`,
   },
   {
     id: 'ai-coding-agents',
-    title: 'Replacing blind file-grepping in AI coding agents with live MCP DNA',
+    title: 'Give your editor a map of the code',
     persona: 'Teams Using Claude Code, Cursor, VS Code Copilot & Antigravity',
     problem:
-      'When asked to modify a vertical slice, LLM coding agents spend thousands of tokens running sequential grep and file-read calls across Controllers, Application folders, Validators, and DbContexts—and frequently forget pipeline validators or domain event subscribers.',
+      'Before changing a request, you need to know where it starts, which handler runs and which data it can change.',
     outcome:
-      'Serving cqrslens over stdio (--mcp) gives the agent 14 read-only structural tools. get_system_overview, trace_slice, and trace_request_impact expose File:Line coordinates, DI-resolved DbContexts, and service calls; verify_claim settles assertions; check_architecture runs all 12 static rules.',
+      'Connect your editor to the local MCP server. Ask trace_request_impact for the request path and check the returned file locations before editing.',
     commandLabel: 'MCP Agent Loop',
     commandSnippet: `# Register stdio server once at repo root
 claude mcp add cqrslens -- ${BRAND.cliBinary} . --mcp
 
-# Agent workflow:
-1. get_architecture_dna()            -> layers & conventions
-2. trace_request_impact("OrderCmd")  -> handler, DI edges, calls
-3. verify_claim("OrderCmd", ...)     -> fail-closed evidence
-4. check_architecture(severity="error") -> catch drift early`,
+# Agent workflow
+# 1. get_architecture_dna()            -> layers & conventions
+# 2. trace_request_impact("OrderCmd")  -> handler, DI edges, calls
+# 3. verify_claim("OrderCmd", ...)     -> fail-closed evidence
+# 4. check_architecture(severity="error") -> catch drift early`,
     linkTo: '/integrations',
     linkLabel: 'Copy editor MCP configurations',
   },
@@ -100,7 +100,7 @@ export const UseCasesPage: React.FC = () => (
     <PageMasthead
       pixelLines={['USE CASES']}
       srTitle={`Use Cases & Engineering Workflows — ${BRAND.name}`}
-      summary="Four concrete workflows where fast, compiler-free architectural cartography replaces manual diagramming, fragile reflection tests, and token-heavy LLM grepping."
+      summary="Trace a change, review a pull request or get oriented in a new repository. Examples with impact analysis and system views use the source build."
       aside={
         <Link to="/quickstart" className="btn-primary">
           <span>Try on Your Repo</span>
@@ -134,7 +134,7 @@ export const UseCasesPage: React.FC = () => (
                 <dl className="mt-6 space-y-4 border-t border-[var(--color-border-subtle)] pt-5">
                   <div>
                     <dt className="font-editorial-sans text-xs font-medium uppercase tracking-[0.04em] text-[var(--color-text-muted)]">
-                      Friction Without Static Cartography
+                      The problem
                     </dt>
                     <dd className="mt-1.5 mb-0 max-w-[36rem] font-editorial-sans text-[0.9375rem] leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
                       {uc.problem}
@@ -143,7 +143,7 @@ export const UseCasesPage: React.FC = () => (
 
                   <div>
                     <dt className="font-editorial-sans text-xs font-medium uppercase tracking-[0.04em] text-[var(--color-text-primary)]">
-                      Deterministic Workflow
+                      What to try
                     </dt>
                     <dd className="mt-1.5 mb-0 max-w-[36rem] font-editorial-sans text-[0.9375rem] leading-[1.6] text-pretty text-[var(--color-text-primary)]">
                       {uc.outcome}

@@ -119,17 +119,12 @@ export const ChecksLedgerSection: React.FC = () => {
               id="checks-heading"
               className="m-0 text-[clamp(1.7rem,3.2vw,2.65rem)] font-medium tracking-[-0.025em] leading-[1.16] text-balance text-[var(--color-text-primary)]"
             >
-              Twelve static checks guard every pull request.
+              Catch regressions in review.
             </h2>
             <p className="mt-3 mb-0 max-w-[31rem] text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-              Configure rule severities per repository in{' '}
-              <code className="font-editorial-mono text-[0.875em]">.cqrslens.json</code> (
-              <code className="font-editorial-mono text-[0.875em]">error</code>,{' '}
-              <code className="font-editorial-mono text-[0.875em]">warning</code>, or{' '}
-              <code className="font-editorial-mono text-[0.875em]">off</code>). In{' '}
-              <code className="font-editorial-mono text-[0.875em] whitespace-nowrap">--strict</code> mode, errors exit
-              with code <code className="font-editorial-mono text-[0.875em]">4</code> only when the
-              scan is complete enough to trust.
+              NuGet v1.1.0 includes 11 checks. The source build adds a twelfth for circular service dependencies
+              and treats layer rules as warnings until you specify a layer model. Set each rule to{' '}
+              <code>error</code>, <code>warning</code> or <code>off</code> in <code>.cqrslens.json</code>.
             </p>
           </div>
 
@@ -231,7 +226,7 @@ export const ChecksLedgerSection: React.FC = () => {
 
         <div className="mt-5 flex justify-start sm:justify-end">
           <Link to="/rules" className="link-quiet">
-            <span>Inspect C# violation &amp; fix examples for all 12 rules</span>
+            <span>See C# examples and fixes</span>
             <ChevronRightIcon className="size-3.5" />
           </Link>
         </div>

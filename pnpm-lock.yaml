@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/azeret-mono':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/hanken-grotesk':
+        specifier: ^6.0.0
+        version: 6.0.0
       react:
         specifier: ^19.1.0
         version: 19.3.1
@@ -286,6 +292,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/azeret-mono@6.0.0':
+    resolution: {integrity: sha512-O3VRD3FceRgeP55vQcDVE5G+fJM6IIKyT1SJZaNL5iLGFEKtbbEHiWl790Pj7nMc7RRireyE9cawQOJz8pBXPg==}
+
+  '@fontsource-variable/hanken-grotesk@6.0.0':
+    resolution: {integrity: sha512-sVO95FnG5UXGia0PJbsV6Gcu5UDbvlSMWw9kBfS2QLZinXQUIdTikhVhK9xZMR7yU61C+nTSFd62bDMJvKbYQg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1079,6 +1091,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.12':
     optional: true
+
+  '@fontsource-variable/azeret-mono@6.0.0': {}
+
+  '@fontsource-variable/hanken-grotesk@6.0.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

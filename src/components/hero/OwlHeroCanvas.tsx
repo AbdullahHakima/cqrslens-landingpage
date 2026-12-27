@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, forwardRef, type RefObject } from 'react';
+import { useEffect, useImperativeHandle, useRef, forwardRef } from 'react';
 import {
   LinearFilter,
   Mesh,
@@ -26,12 +26,7 @@ export interface OwlHeroCanvasHandle {
 
 interface OwlHeroCanvasProps {
   inspectingCta: boolean;
-  /**
-   * Layout anchor describing where the owl should stand inside the full-bleed hero
-   * surface. The canvas fills the whole hero; the 3D scene is framed to this element's
-   * rectangle, so one continuous surface serves every breakpoint.
-   */
-  stageRef: RefObject<HTMLElement | null>;
+  onReady: (ready: boolean) => void;
 }
 
 interface ResolvedPalette {
@@ -121,7 +116,7 @@ function resolvePaletteFromTokens(): ResolvedPalette {
 }
 
 export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>(
-  ({ inspectingCta, stageRef }, ref) => {
+  ({ inspectingCta, onReady }, ref) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const inspectingRef = useRef(inspectingCta);
@@ -156,10 +151,12 @@ export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>
 
         let renderer: WebGLRenderer;
         try {
+          if (!canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: false, powerPreference: 'high-performance' })) return;
           renderer = new WebGLRenderer({
             canvas,
             antialias: false,
-            alpha: false,
+            alpha: true,
+            premultipliedAlpha: false,
             powerPreference: 'high-performance',
             stencil: false,
             preserveDrawingBuffer: false,
@@ -235,18 +232,14 @@ export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>
         const updateSize = () => {
           /* Batch all layout reads before any canvas/uniform writes */
           const rect = container.getBoundingClientRect();
-          const stageEl = stageRef.current;
-          const sRect = stageEl ? stageEl.getBoundingClientRect() : rect;
 
           cssW = Math.max(16, Math.round(rect.width));
           cssH = Math.max(16, Math.round(rect.height));
 
-          const sx = Math.min(Math.max(sRect.left - rect.left, 0), cssW - 16);
-          const sy = Math.min(Math.max(sRect.top - rect.top, 0), cssH - 16);
-          stageW = Math.max(16, Math.min(Math.round(sRect.width), cssW - sx));
-          stageH = Math.max(16, Math.min(Math.round(sRect.height), cssH - sy));
-          stageDocLeft = sRect.left + window.scrollX;
-          stageDocTop = sRect.top + window.scrollY;
+          stageW = cssW;
+          stageH = cssH;
+          stageDocLeft = rect.left + window.scrollX;
+          stageDocTop = rect.top + window.scrollY;
 
           const nativeDpr = window.devicePixelRatio || 1;
           const canvasCap =
@@ -288,47 +281,10 @@ export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>
           const aspect = stageW / Math.max(1, stageH);
           owlController.camera.aspect = aspect;
 
-          /* Responsive framing tied directly to stage geometry across phones, tablets,
-             short landscape phones, laptops & ultrawides.
-             Visible height at distance d is 2 * d * tan(15deg) ~= 0.536 * d. */
-          const vw = window.innerWidth || cssW;
-          const vh = window.innerHeight || cssH;
-          const isStackedStage = stageW > vw * 0.76;
-          const isShortLandscapeSide = !isStackedStage && vh < 520;
-          const VIS_PER_Z = 0.536;
-          let baseZ: number;
-          let offsetX: number;
-          let camY: number;
-          let lookY: number;
-
-          if (isStackedStage) {
-            baseZ = Math.max(3.8 / VIS_PER_Z, 2.95 / (aspect * VIS_PER_Z));
-            offsetX = 0.04;
-            camY = 0.02;
-            lookY = -0.02;
-            postMaterial.uniforms.uSonarMaskLeft.value = 0.0;
-          } else if (isShortLandscapeSide) {
-            /* Landscape mobile split (50vw..100vw, locked below 72px header inside 100dvh fold):
-               height-fit the whole owl cleanly from tufts to talons inside the visible fold */
-            baseZ = Math.max(8.2, 4.15 / VIS_PER_Z, 3.25 / (aspect * VIS_PER_Z));
-            offsetX = -0.06;
-            camY = 0.04;
-            lookY = -0.02;
-            postMaterial.uniforms.uSonarMaskLeft.value = 1.0;
-          } else {
-            const isCompactSideStage = vw < 1220;
-            baseZ = isCompactSideStage ? 9.45 : 9.10;
-            /* Guard tall/narrow side stages (e.g. portrait iPad Pro) against horizontal crop */
-            baseZ = Math.max(baseZ, 3.95 / (aspect * VIS_PER_Z));
-            /* Clear left wordmark ("NOCTUA CODE MAP") + sticky header ear-tuft margin cleanly */
-            offsetX = isCompactSideStage ? -0.46 : vw >= 1680 ? -0.46 : -0.42;
-            camY = 0.22;
-            lookY = 0.12;
-            postMaterial.uniforms.uSonarMaskLeft.value = 1.0;
-          }
-
-          owlController.camera.position.set(offsetX, camY, baseZ);
-          owlController.camera.lookAt(offsetX, lookY, 0);
+          // The canvas shares the square plotting area with its static first frame.
+          const baseZ = Math.max(7.48, 6.2 / aspect);
+          owlController.camera.position.set(0, 0.04, baseZ);
+          owlController.camera.lookAt(0, -0.02, 0);
           owlController.camera.updateProjectionMatrix();
 
           /* Ground-contact line of the talons in stage UV, so the cast-shadow band tracks the
@@ -338,15 +294,8 @@ export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>
           postMaterial.uniforms.uFootY.value = footNdc.y * 0.5 + 0.5;
 
           postMaterial.uniforms.uResolutionCss.value.set(cssW, cssH);
-          /* Stage rectangle in hero UV space (origin bottom-left, like gl_FragCoord) */
-          postMaterial.uniforms.uStageRect.value.set(
-            sx / cssW,
-            (cssH - sy - stageH) / cssH,
-            stageW / cssW,
-            stageH / cssH
-          );
-          postMaterial.uniforms.uRowPitch.value = cssW < 540 ? 5.8 : vw >= 1800 ? 7.5 : 7.0;
-          postMaterial.uniforms.uColPitch.value = cssW < 540 ? 3.8 : vw >= 1800 ? 4.8 : 4.5;
+          postMaterial.uniforms.uRowPitch.value = cssW < 420 ? 4 : 6;
+          postMaterial.uniforms.uColPitch.value = cssW < 420 ? 3 : 4;
         };
 
         updateSize();
@@ -475,6 +424,7 @@ export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>
           if (!revealed) {
             revealed = true;
             canvas.style.opacity = '1';
+            onReady(true);
           }
         };
 
@@ -539,7 +489,6 @@ export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>
 
         const resizeObserver = new ResizeObserver(scheduleResize);
         resizeObserver.observe(container);
-        if (stageRef.current) resizeObserver.observe(stageRef.current);
 
         const intersectionObserver = new IntersectionObserver(
           (entries) => {
@@ -559,6 +508,9 @@ export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>
         const onContextLost = (e: Event) => {
           e.preventDefault();
           contextLost = true;
+          revealed = false;
+          canvas.style.opacity = '0';
+          onReady(false);
           stopLoop();
         };
 
@@ -608,21 +560,16 @@ export const OwlHeroCanvas = forwardRef<OwlHeroCanvasHandle, OwlHeroCanvasProps>
         window.cancelAnimationFrame(bootRaf);
         teardown?.();
       };
-    }, []);
+    }, [onReady]);
 
     return (
       <div
         ref={containerRef}
         onClick={(e) => {
-          const stage = stageRef.current;
-          if (!stage) return;
-          /* The canvas is full-bleed; only clicks on the owl stage pulse and aim the gaze */
-          const r = stage.getBoundingClientRect();
-          if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-            const aimX = ((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 2;
-            const aimY = -((e.clientY - r.top) / Math.max(r.height, 1) - 0.5) * 2;
-            triggerFnRef.current?.(aimX, aimY);
-          }
+          const r = e.currentTarget.getBoundingClientRect();
+          const aimX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const aimY = -((e.clientY - r.top) / r.height - 0.5) * 2;
+          triggerFnRef.current?.(aimX, aimY);
         }}
         className="relative h-full w-full touch-pan-y select-none"
       >

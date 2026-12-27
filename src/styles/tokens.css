@@ -78,6 +78,7 @@
   --color-text-footer-muted: var(--papyrus-400);
   --color-border-footer: var(--lapis-600);
   --color-border-footer-faint: var(--lapis-700);
+  --color-accent: var(--saffron-400);
   --color-footer-accent: var(--saffron-400);
   --color-footer-engraving: var(--papyrus-100);
   --color-footer-focus: var(--papyrus-100);
@@ -98,8 +99,8 @@
   --color-role-warn-text: var(--amber-100);
 
   /* Typography Families (Hanken Grotesk + Azeret Mono) */
-  --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Hanken Grotesk Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Azeret Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Calibrated Motion Curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

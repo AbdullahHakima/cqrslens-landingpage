@@ -1,3 +1,4 @@
+import { useCopy } from '../../hooks/useCopy';
 import React, { useEffect, useRef, useState } from 'react';
 import { BRAND } from '../../config/brand';
 import { Link } from '../../lib/router';
@@ -92,42 +93,11 @@ const SOCIAL_LINKS = [
   },
 ] as const;
 
-type CopyStatus = 'idle' | 'copied' | 'error';
-
 const FOOTER_LINK_CLASS =
   'group inline-flex min-h-[44px] max-w-full items-center gap-1.5 py-1.5 font-editorial-sans text-[0.875rem] leading-[1.45] text-pretty text-[var(--color-text-footer-muted)] no-underline transition-colors duration-150 ease-[var(--ease-out)] hover:text-[var(--color-text-footer)]';
 
 const FOOTER_SOCIAL_CLASS =
   'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[var(--color-border-footer)] text-[var(--color-text-footer-muted)] no-underline transition-[border-color,background-color,color,transform] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-footer-accent)] hover:bg-[var(--color-bg-footer-raised)] hover:text-[var(--color-text-footer)] active:scale-[0.96]';
-
-async function copyText(text: string): Promise<void> {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return;
-    } catch {
-      // Fall through to the selection-based fallback when permission is denied.
-    }
-  }
-
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.setAttribute('readonly', '');
-  textarea.style.position = 'fixed';
-  textarea.style.top = '0';
-  textarea.style.left = '0';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.select();
-
-  try {
-    if (!document.execCommand('copy')) {
-      throw new Error('Copy command was rejected');
-    }
-  } finally {
-    document.body.removeChild(textarea);
-  }
-}
 
 const FooterExternalArrow: React.FC = () => (
   <ArrowUpRightIcon className="size-3 shrink-0 opacity-60 transition-[transform,opacity] duration-150 ease-[var(--ease-out)] group-hover:translate-x-[1px] group-hover:-translate-y-[1px] group-hover:opacity-100" />
@@ -149,15 +119,9 @@ const FooterLinkItem: React.FC<{ link: FooterLink }> = ({ link }) => (
 );
 
 export const SiteFooter: React.FC = () => {
-  const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
+  const [copyStatus, handleCopyInstall] = useCopy(BRAND.installCommand);
   const [plateReady, setPlateReady] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
-  const timerRef = useRef<number>(0);
-
-  useEffect(() => {
-    return () => window.clearTimeout(timerRef.current);
-  }, []);
-
   useEffect(() => {
     const img = imgRef.current;
     if (!img || !img.complete || img.naturalWidth === 0) return;
@@ -181,18 +145,7 @@ export const SiteFooter: React.FC = () => {
     return undefined;
   }, []);
 
-  const handleCopyInstall = async () => {
-    try {
-      await copyText(BRAND.installCommand);
-      setCopyStatus('copied');
-      window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopyStatus('idle'), 2200);
-    } catch {
-      setCopyStatus('error');
-      window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopyStatus('idle'), 4200);
-    }
-  };
+
 
   const handleBackToTop = () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

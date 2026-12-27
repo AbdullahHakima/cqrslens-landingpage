@@ -24,6 +24,16 @@ export interface CiPlatformRecipe {
   snippet: string;
 }
 
+export const STABLE_TOOLS = new Set([
+  'get_architecture_dna',
+  'trace_slice',
+  'trace_entity_impact',
+  'check_architecture',
+  'trace_request_impact',
+  'verify_claim',
+  'diff_architecture',
+]);
+
 export const MCP_TOOLS: readonly McpToolDoc[] = [
   {
     name: 'get_architecture_dna',
@@ -108,6 +118,35 @@ Slices (24 total):
 
 ### Service calls (1)
 - \`Add\` via \`IOrderRepository\` → \`SqlOrderRepository\` (\`src/Ordering.Application/Orders/CreateOrderCommandHandler.cs:27\`)`,
+  },
+  {
+    name: 'get_data_model',
+    signature: 'get_data_model(dbContext?, entity?, match?, format?, limit?, path?, analysis?)',
+    purpose:
+      'Inspect an EF Core model. Filter by DbContext or entity to see keys, properties and nearby relationships. Choose JSON for structured output.',
+    whenAgentCallsIt: 'Check which entities share a database context before changing a model.',
+    sampleResponse: `{
+  "dbContexts": [
+    {
+      "name": "ShopDbContext",
+      "entities": [
+        { "name": "Order" },
+        { "name": "OrderItem" }
+      ]
+    }
+  ]
+}`,
+  },
+  {
+    name: 'get_workspace_topology',
+    signature: 'get_workspace_topology(format?, path?, analysis?)',
+    purpose:
+      'Find services, libraries and shared projects across solutions in a folder. Look for links supported by source or configuration, such as HTTP clients and event subscriptions.',
+    whenAgentCallsIt: 'Follow a service dependency across two or more solutions.',
+    sampleResponse: `## Workspace Topology
+
+Fitnet.Contracts → Fitnet.Passes.Api
+Integration event · ContractSignedEvent`,
   },
   {
     name: 'check_architecture',
@@ -265,7 +304,7 @@ claude mcp add cqrslens -- ${BRAND.cliBinary} . --mcp
     name: 'Cursor',
     configPath: '.cursor/mcp.json',
     summary:
-      'Commit a workspace MCP configuration in .cursor/mcp.json so Composer and Agent mode automatically load all 14 read-only architecture tools.',
+      'Commit a workspace MCP configuration in .cursor/mcp.json to load the tools available in your installed version.',
     snippet: `{
   "mcpServers": {
     "cqrslens": {

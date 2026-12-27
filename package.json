@@ -10,6 +10,8 @@
     "check:design": "npx impeccable detect src/"
   },
   "dependencies": {
+    "@fontsource-variable/azeret-mono": "^6.0.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "three": "^0.176.0"

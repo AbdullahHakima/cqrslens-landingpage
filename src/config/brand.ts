@@ -10,12 +10,8 @@ export const BRAND = {
   name: 'Noctua',
   codename: 'cqrslens',
 
-  /** Two-line stepped-pixel display headline in the hero */
-  heroLines: ['NOCTUA', 'CODE MAP'] as const,
-
-  /** Concise hero value proposition */
   heroSummary:
-    'Maps any .NET codebase without building it — layers, entrypoints, data stores, CQRS slices, and architecture checks.',
+    'Noctua traces project dependencies, request handlers and EF Core relationships straight from C# source. No build or restore required.',
 
   /** Concise footer architectural tagline */
   footerTagline: 'See the architecture behind your .NET code.',
@@ -28,6 +24,10 @@ export const BRAND = {
   cliBinary: 'cqrslens',
   nugetPackage: 'CqrsLens',
   version: '1.1.0',
+  stableToolCount: 7,
+  sourceToolCount: 16,
+  sourceGuide: 'https://github.com/AbdullahHakima/cqrslens#quick-start',
+  stableGuide: 'https://github.com/AbdullahHakima/cqrslens/blob/v1.1.0/README.md',
   installCommand: 'dotnet tool install -g CqrsLens',
 
   /** External & canonical links */

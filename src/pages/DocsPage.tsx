@@ -164,6 +164,11 @@ export const DocsPage: React.FC = () => {
               {chapter.lead}
             </p>
 
+            <p className="mt-5 max-w-[63ch] border-l-2 border-[var(--color-accent)] pl-4 text-sm text-[var(--color-text-secondary)]">
+              This reference covers the <a className="sample-link" href={BRAND.sourceGuide}>source build</a>.
+              {' '}For the published package, use the <a className="sample-link" href={BRAND.stableGuide}>v{BRAND.version} guide</a>.
+            </p>
+
             {/* Mobile / Tablet Compact "On This Page" Disclosure (< xl) */}
             {chapter.subsections.length > 1 && (
               <details className="mt-6 max-w-[60ch] border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] xl:hidden">

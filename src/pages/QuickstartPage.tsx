@@ -6,7 +6,7 @@ import { CodeBlock } from '../components/ui/CodeBlock';
 import { InstallCommandButton } from '../components/ui/InstallCommandButton';
 import { ChevronRightIcon } from '../components/ui/Icons';
 
-type MediatorChoice = 'mediatr' | 'mediator' | 'wolverine' | 'custom';
+type MediatorChoice = 'auto' | 'mediatr' | 'mediator' | 'wolverine' | 'custom';
 type WorkflowChoice = 'local-map' | 'mcp-agent' | 'ci-gate';
 type ValidationChoice = 'fluentvalidation' | 'fastendpoints' | 'none';
 
@@ -15,6 +15,11 @@ const MEDIATOR_OPTIONS: ReadonlyArray<{
   label: string;
   detail: string;
 }> = [
+  {
+    id: 'auto',
+    label: 'Auto-detect',
+    detail: 'Start here, including for projects without a mediator.',
+  },
   {
     id: 'mediatr',
     label: 'MediatR',
@@ -69,7 +74,7 @@ const VALIDATION_OPTIONS: ReadonlyArray<{
 ];
 
 export const QuickstartPage: React.FC = () => {
-  const [mediator, setMediator] = useState<MediatorChoice>('mediatr');
+  const [mediator, setMediator] = useState<MediatorChoice>('auto');
   const [workflow, setWorkflow] = useState<WorkflowChoice>('local-map');
   const [validation, setValidation] = useState<ValidationChoice>('fluentvalidation');
 
@@ -102,67 +107,41 @@ export const QuickstartPage: React.FC = () => {
 }`;
 
     if (workflow === 'local-map') {
+      const selected = MEDIATOR_OPTIONS.find((item) => item.id === mediator)!;
+      const hint = mediator === 'auto'
+        ? 'Open ARCHITECTURE.md to inspect project references and any detected handlers.'
+        : `Look for ${selected.label} requests and handlers in the CQRS map. Check your marker configuration if a request is missing.`;
       return {
-        primaryLabel: 'Terminal · Map Your Solution Without a Build',
-        primaryCode: `# 1. Install global .NET 8+ tool once
+        primaryLabel: 'Run from your solution folder',
+        primaryCode: `# Install once with the .NET SDK
 ${BRAND.installCommand}
 
-# 2. Navigate to your .NET solution root (no dotnet build needed)
-cd /path/to/your-solution
-
-# 3. Emit ARCHITECTURE.md (Mermaid) + offline zero-JS ARCHITECTURE.html
+# Write ARCHITECTURE.md, then an offline HTML report
 ${BRAND.cliBinary} .
-${BRAND.cliBinary} . --format html --render svg -o ARCHITECTURE.html
-
-# 4. Inspect a single vertical slice end-to-end
-${BRAND.cliBinary} . --slice CreateOrder`,
-        secondaryLabel: needsConfig
-          ? '.cqrslens.json (Recommended for your selection)'
-          : 'Expected Console Summary',
-        secondaryCode: needsConfig
-          ? configJson
-          : `Architecture Summary (${
-              MEDIATOR_OPTIONS.find((m) => m.id === mediator)?.label
-            } auto-detected)
-------------------------------------------------------
-Scanner               text · zero MSBuild calls
-Outputs Written       ARCHITECTURE.md, ARCHITECTURE.html (inline SVG)
-Checks Evaluated      12 static rules (exit code 0)`,
-        secondaryWrap: false,
+${BRAND.cliBinary} . --format html --render svg`,
+        secondaryLabel: needsConfig ? '.cqrslens.json · save before scanning' : 'What to look for',
+        secondaryCode: needsConfig ? configJson : `${hint} Open ARCHITECTURE.html to view diagrams offline.`,
+        secondaryWrap: !needsConfig,
       };
     }
 
     if (workflow === 'mcp-agent') {
       return {
-        primaryLabel: 'Terminal & MCP Registration',
-        primaryCode: `# 1. Ensure ${BRAND.cliBinary} is on your global PATH
-${BRAND.installCommand}
-
-# 2a. Claude Code one-liner (run inside your .NET repo):
-claude mcp add cqrslens -- ${BRAND.cliBinary} . --mcp
-
-# 2b. Or add to .cursor/mcp.json / mcp_config.json:
-{
-  "mcpServers": {
-    "cqrslens": {
-      "command": "${BRAND.cliBinary}",
-      "args": [".", "--mcp"]
-    }
-  }
-}`,
-        secondaryLabel: needsConfig
-          ? '.cqrslens.json (Place at repo root)'
-          : 'First Prompt to Verify Your Agent Connection',
-        secondaryCode: needsConfig
-          ? configJson
-          : `"Call get_architecture_dna to summarize our Clean Architecture layers, call trace_request_impact on our primary command (including DI edges & service calls), and verify rules with check_architecture."`,
-        secondaryWrap: !needsConfig,
+        primaryLabel: 'Claude Code · run in your repository',
+        primaryCode: `${BRAND.installCommand}
+claude mcp add cqrslens -- ${BRAND.cliBinary} . --mcp`,
+        secondaryLabel: needsConfig ? '.cqrslens.json · optional rules' : 'Alternative for Cursor · .cursor/mcp.json',
+        secondaryCode: needsConfig ? configJson : JSON.stringify({
+          mcpServers: { cqrslens: { command: BRAND.cliBinary, args: ['.', '--mcp'] } },
+        }, null, 2),
+        secondaryWrap: false,
       };
     }
 
     return {
       primaryLabel: 'Incremental Baseline + Strict PR Gate',
       primaryCode: `# 1. Pin ${BRAND.nugetPackage} in your repo tool manifest
+# Skip the next line if you already have a manifest
 dotnet new tool-manifest
 dotnet tool install ${BRAND.nugetPackage} --version ${BRAND.version}
 
@@ -182,7 +161,7 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
     path: src
     strict: 'true'
     baseline: cqrslens-baseline.json
-    comment-pr: 'true'
+    comment-pr: 'false'
     sarif-output: cqrslens-results.sarif`,
       secondaryWrap: false,
     };
@@ -193,7 +172,7 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
       <PageMasthead
         pixelLines={['QUICKSTART']}
         srTitle={`Quickstart — Start mapping your .NET architecture with ${BRAND.name}`}
-        summary="Go from a fresh terminal to a complete Clean Architecture & CQRS map, live MCP coding-agent server, or strict pull-request guardrail in under sixty seconds—without compiling your solution."
+        summary={`Install ${BRAND.nugetPackage} v${BRAND.version} with the .NET SDK. Generate a report, connect an editor or check a pull request. The CLI runs locally without building your solution.`}
         aside={<InstallCommandButton />}
       />
 
@@ -208,11 +187,11 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
               id="configurator-heading"
               className="m-0 text-[clamp(1.6rem,2.8vw,2.25rem)] font-medium tracking-[-0.025em] leading-[1.18] text-balance text-[var(--color-text-primary)]"
             >
-              Configure your stack to generate exact commands.
+              Choose your setup.
             </h2>
             <p className="mt-3 mb-0 font-editorial-sans text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-              Select your mediator convention, validation style, and target workflow. Standard
-              MediatR, Mediator, and Wolverine repositories require zero configuration files.
+              These commands work with the published package. For workspace maps, interactive HTML and design checks, use the{' '}
+              <a className="sample-link" href={BRAND.sourceGuide}>source build guide</a>.
             </p>
           </div>
 
@@ -342,8 +321,7 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
 
               <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border-subtle)] pt-5 sm:mt-8">
                 <span className="font-editorial-sans text-sm text-[var(--color-text-secondary)]">
-                  Requires .NET 8.0+ runtime on host; scans target projects on .NET 6 through .NET
-                  10.
+                  Install with the .NET 8 SDK or newer. The tool runs on Windows, macOS and Linux.
                 </span>
                 <div className="flex flex-wrap items-center gap-4 sm:gap-5">
                   <Link to="/docs/cli-reference" className="link-quiet">
@@ -370,12 +348,10 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
                 id="verify-heading"
                 className="m-0 text-[clamp(1.6rem,2.8vw,2.25rem)] font-medium tracking-[-0.025em] leading-[1.18] text-balance text-[var(--color-text-primary)]"
               >
-                What happens on your first run.
+                Read your first report.
               </h2>
               <p className="mt-3 mb-0 max-w-[31rem] font-editorial-sans text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-                {BRAND.name} never modifies your source code, invokes NuGet network calls, or phones
-                home. You can run it safely inside air-gapped enterprise environments or broken
-                feature branches.
+                {BRAND.name} reads your project files and C# source locally. You can inspect a branch even when its dependencies are unavailable.
               </p>
             </div>
 
@@ -387,7 +363,7 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
                   </span>
                   <div className="sm:col-span-10">
                     <h3 className="m-0 font-editorial-sans text-base font-medium text-balance text-[var(--color-text-primary)]">
-                      Verify Clean Architecture Layer Classification
+                      Check the project graph
                     </h3>
                     <p className="mt-1.5 mb-0 max-w-[36rem] font-editorial-sans text-sm leading-[1.6] text-[var(--color-text-secondary)]">
                       Open the generated <code className="font-editorial-mono text-xs">ARCHITECTURE.md</code>{' '}
@@ -403,7 +379,7 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
                   </span>
                   <div className="sm:col-span-10">
                     <h3 className="m-0 font-editorial-sans text-base font-medium text-balance text-[var(--color-text-primary)]">
-                      Review the 12 Static Check Findings
+                      Review architecture findings
                     </h3>
                     <p className="mt-1.5 mb-0 max-w-[36rem] font-editorial-sans text-sm leading-[1.6] text-[var(--color-text-secondary)]">
                       Inspect any <code className="font-editorial-mono text-xs">MissingHandler</code>,{' '}
@@ -426,13 +402,12 @@ dotnet ${BRAND.cliBinary} src --strict --baseline cqrslens-baseline.json`,
                   </span>
                   <div className="sm:col-span-10">
                     <h3 className="m-0 font-editorial-sans text-base font-medium text-balance text-[var(--color-text-primary)]">
-                      Wire Your AI Coding Agent &amp; CI Pipeline
+                      Connect your editor and CI
                     </h3>
                     <p className="mt-1.5 mb-0 max-w-[36rem] font-editorial-sans text-sm leading-[1.6] text-[var(--color-text-secondary)]">
                       Connect{' '}
                       <code className="font-editorial-mono text-xs whitespace-nowrap">--mcp</code>{' '}
-                      in your editor so agents stop grepping blindly, and lock in architectural
-                      guardrails with{' '}
+                      to give your editor read-only access to the map. Use{' '}
                       <code className="font-editorial-mono text-xs whitespace-nowrap">--strict</code>{' '}
                       in CI.
                     </p>
