@@ -65,13 +65,12 @@ export const BenchmarksSection: React.FC = () => (
           id="benchmarks-heading"
           className="m-0 text-[clamp(1.7rem,3.2vw,2.65rem)] font-medium tracking-[-0.025em] leading-[1.16] text-balance text-[var(--color-text-primary)]"
         >
-          Measured on public .NET repositories.
+          Four repositories, 105 projects.
         </h2>
         <p className="mt-3 mb-0 max-w-[31rem] text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-          Validation snapshot recorded on 7 November 2026 (v1.0.0; shape and check counts unchanged
-          in v1.1.0) across 105 projects, 154 requests, and 154 handlers in four open-source
-          solutions. All four complete with zero errors; the warnings expose real validation,
-          reachability, and notification hygiene debt.
+          The November 2026 sample reports cover 154 requests and 154 handlers. All four scans
+          completed without errors. The warnings are starting points for review and may change
+          as the projects evolve.
         </p>
       </div>
 

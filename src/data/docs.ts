@@ -35,7 +35,7 @@ export const DOC_CHAPTERS: readonly DocChapter[] = [
     slug: 'overview',
     navTitle: 'Overview & Concepts',
     title: 'Overview & Core Concepts',
-    lead: `${BRAND.name} (${BRAND.cliBinary}) is a compiler-free static architecture cartographer for any .NET solution. It reads .csproj and .cs source files directly to map architecture styles, Clean Architecture layers, system entrypoints, cross-service flows, universal data stores, CQRS vertical slices, and rule violations without invoking MSBuild.`,
+    lead: `${BRAND.name} reads C# and project files to build a local map of a .NET solution. The executable is named ${BRAND.cliBinary}. You can start with a folder, even if the solution will not compile.`,
     subsections: [
       {
         id: 'why-static-cartography',
@@ -134,7 +134,7 @@ dotnet ${BRAND.cliBinary} . --strict`,
         id: 'runtime-requirements',
         heading: 'SDK & target codebase compatibility',
         paragraphs: [
-          'Running the CLI requires the .NET 8.0 SDK/Runtime (or newer, including .NET 9 and .NET 10) on the host machine.',
+          'Install global tools with the .NET 8 SDK or newer. The installed CLI can run on .NET 8, 9 or 10.',
           'Because the scanner reads source XML and C# files rather than loading compiled assemblies, the target codebase you scan can target any framework—including .NET 6, .NET 7, .NET 8, .NET 9, .NET Standard 2.0, or legacy multi-targeted solutions.',
         ],
       },
@@ -354,7 +354,7 @@ ${BRAND.cliBinary} . --mcp`,
             {
               col1: '--mcp [--allow-root <dir>]',
               col2: 'stdio server mode',
-              col3: 'Starts the 14-tool Model Context Protocol server over JSON-RPC 2.0 stdin/stdout with workspace path confinement (--allow-root permits extra sibling roots).',
+              col3: 'Starts the read-only MCP server over stdio. The source build has 16 tools, including get_data_model and get_workspace_topology. NuGet v1.1.0 has seven.',
             },
             {
               col1: '-h, --help | --version',

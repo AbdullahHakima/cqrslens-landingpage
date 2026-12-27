@@ -16,8 +16,10 @@
 
 ## 3. Typography
 - **Display Wordmarks (`PixelWordmark.tsx`):** Authored 10-row stepped-pixel SVG bitmap typeface with 2-unit stems, notched corner shoulders, and merged horizontal `<rect>` runs (`shape-rendering: crispEdges`).
-- **Editorial Sans (`Hanken Grotesk`):** Rational neo-grotesque primary voice for section headings (`font-medium`, `-0.025em` tracking, `text-wrap: balance`), table headers, and technical prose (`16px`, `1.55` to `1.6` unitless line-height, `30rem` to `33rem` measure capped under 75 characters, `text-wrap: pretty`).
-- **Technical Monospace (`Azeret Mono`):** Hero statement and CTAs, navigation links, CLI invocations, C# contract names, rule identifiers, and source coordinates.
+- **Editorial Sans (`Hanken Grotesk`):** Primary voice for navigation, the homepage headline and section headings (`font-medium`, `-0.025em` tracking, `text-wrap: balance`), table headers, and technical prose (`16px`, `1.55` to `1.6` unitless line-height, `30rem` to `33rem` measure capped under 75 characters, `text-wrap: pretty`).
+- **Technical Monospace (`Azeret Mono`):** Hero actions, CLI invocations, C# contract names, rule identifiers, and source coordinates.
+
+The site bundles both variable fonts locally. The masthead pairs the stepped wordmark with a saffron owl. On the homepage the left column explains the scan and offers a setup guide, a sample and a copyable command. A compass plot frames the owl in the right column. Narrow screens place the owl between the introduction and actions.
 
 ## 4. 3D WebGL Owl & 3-Regime Halftone Shader (`src/components/hero/`)
 - **Sculpted 3D Geometry (`owlRig.ts`):** High-subdivision vertex-sculpted cranium with twin concave binocular facial discs and heart-shaped supraorbital brow ridge, feathered plumicorn tufts, obsidian eyes with protruding papyrus-cream corneal catchlights and 3D eyelids, compact hooked beak, plump chevron-textured chest, articulated wings, and 3-toed talons over a directional ground shadow catcher.
@@ -26,6 +28,8 @@
   1. Lit porcelain highlights (`lum > 0.895`) render a warm papyrus-cream 3D volume over the lapis field with zero scanlines.
   2. Mid-tone shadows (`0.09 < effDark < 0.80`) render 100% solid dark-ink horizontal bars locked to screen rows (`7px` pitch) with quantized thickness capped at `62%` of row height (preserving light feather gaps across all papyrus plumage) and `4.5px` stepped horizontal tips.
   3. Deep dark features (`effDark >= 0.80`) fill full `7×4.5px` cells to fuse obsidian eyes, beak, and talons into crisp 8-bit pixel blocks while cutting out bright white corneal catchlights.
+
+The WebGL canvas is limited to its square stage. The still image in `src/assets/owl-perched.webp` comes from the same rig rendered at rest on an 800 × 800 transparent canvas. It remains visible while the scene loads, when WebGL is unavailable and after a context loss. The pulse control only appears once a frame is available.
 
 ## 5. Layout & Craft Guardrails
 - 12-column Swiss rectilinear grid (`max-w-[1440px]`), `min-h-dvh` hero, 44px minimum touch targets.

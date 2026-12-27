@@ -14,13 +14,13 @@ Built from scratch with **Vite 6**, **React 19**, **TypeScript 5.8**, **Tailwind
 
 Every route ships both client-side navigation and build-time static HTML entry points (`dist/<route>.html` + `dist/<route>/index.html` + `dist/404.html`) with route-specific Open Graph and canonical metadata:
 
-- `/` — Flagship landing page with real-time 3D WebGL Owl hero, interactive workbench, 6-stage pipeline, 12-rule checks preview, and corpus benchmarks (`src/pages/HomePage.tsx`)
-- `/quickstart` — Interactive 60-second stack configurator for local maps, MCP agents, and CI gates (`src/pages/QuickstartPage.tsx`)
+- `/` — Flagship landing page with a WebGL owl, a static fallback rendered from the same scene, interactive workbench, six scan stages, 12-rule checks preview, and corpus benchmarks (`src/pages/HomePage.tsx`)
+- `/quickstart` — Interactive setup guide for local maps, MCP agents, and CI gates (`src/pages/QuickstartPage.tsx`)
 - `/features` — Universal .NET + vertical-slice & EF Core cartography, five deterministic outputs, and tool comparison matrix vs. NetArchTest / ArchUnitNET / Roslyn / NDepend (`src/pages/FeaturesPage.tsx`)
 - `/use-cases` — Four scenario blueprints for inherited monorepos, AI coding agents, incremental PR baselines, and entity blast radius (`src/pages/UseCasesPage.tsx`)
 - `/docs` & `/docs/:section` — Technical reference manual with sticky chapter rail, parameter tables, `.cqrslens.json` schema, and exit codes (`src/pages/DocsPage.tsx`, `src/data/docs.ts`)
 - `/rules` — Searchable 12-rule static checks catalog with `#RuleId` SARIF anchors and C# violation vs. clean resolution examples (`src/pages/RulesPage.tsx`, `src/data/rules.ts`)
-- `/integrations` — Copy-paste setups for Claude Code, Cursor, VS Code Copilot, Antigravity (14-tool MCP server), GitHub Actions, Azure DevOps, and GitLab CI (`src/pages/IntegrationsPage.tsx`, `src/data/integrations.ts`)
+- `/integrations` — Copy-paste setups for Claude Code, Cursor, VS Code Copilot, Antigravity (7 MCP tools on NuGet, 16 in the source build), GitHub Actions, Azure DevOps, and GitLab CI (`src/pages/IntegrationsPage.tsx`, `src/data/integrations.ts`)
 - `/examples` — Inspectable snapshots from `jasontaylordev`, `kgrzybek`, `ardalis`, and `martinothamar` public repositories, covering 105 projects and 154 CQRS requests (`src/pages/ExamplesPage.tsx`, `src/data/examples.ts`)
 - `/changelog` — Chronological release ledger with subsystem filters (`src/pages/ChangelogPage.tsx`, `src/data/changelog.ts`)
 - `/roadmap` — Readiness-horizon roadmap wired to GitHub Issues (`src/pages/RoadmapPage.tsx`, `src/data/roadmap.ts`)

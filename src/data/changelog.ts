@@ -27,9 +27,9 @@ export const CHANGELOG_RELEASES: readonly ReleaseEntry[] = [
   {
     version: 'Unreleased (main)',
     dateLabel: 'Next Release',
-    headline: 'Universal .NET Architectures, Modeling & Impact Engine, and Closed-Loop TDD',
+    headline: 'Service maps, change impact and design checks',
     summary:
-      'Expands Noctua (cqrslens) beyond MediatR to any .NET codebase — detecting architecture styles, system entrypoints, cross-service flows, and 10+ data stores while adding pre-implementation proposals, impact traces, closed-loop TRX TDD checks, and 14 MCP tools.',
+      'Trace requests across services, review changes before implementation and check designs against test results. The source build exposes 16 read-only MCP tools.',
     changes: [
       {
         tag: 'ADDED',
@@ -49,7 +49,7 @@ export const CHANGELOG_RELEASES: readonly ReleaseEntry[] = [
       {
         tag: 'ADDED',
         category: 'MCP',
-        text: 'Pre-implementation modeling & closed-loop TDD engine (`--proposal`, `--impact` / `--impact-kind`, `--draft-slice`, `--slice-design`, `--tdd-check --test-results`) exposing 14 read-only MCP tools, 3 hardened workflow prompts, and `McpPathGuard` (`--allow-root`) / `SafeXmlLoader` security.',
+        text: 'The MCP server adds project proposals, change impact, slice designs and test verification. Use get_data_model to inspect EF Core entities and get_workspace_topology to trace links between solutions.',
       },
     ],
   },

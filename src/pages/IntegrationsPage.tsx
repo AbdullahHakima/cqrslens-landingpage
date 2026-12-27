@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BRAND } from '../config/brand';
-import { AGENT_RECIPES, CI_RECIPES, MCP_TOOLS } from '../data/integrations';
+import { AGENT_RECIPES, CI_RECIPES, MCP_TOOLS, STABLE_TOOLS } from '../data/integrations';
 import { Link } from '../lib/router';
 import { PageMasthead } from '../components/layout/PageMasthead';
 import { CodeBlock } from '../components/ui/CodeBlock';
@@ -79,7 +79,7 @@ export const IntegrationsPage: React.FC = () => {
       <PageMasthead
         pixelLines={['INTEGRATIONS']}
         srTitle={`MCP Coding Agents & CI/CD Integrations — ${BRAND.name}`}
-        summary="Connect live static architecture DNA to Claude Code, Cursor, VS Code Copilot, and Antigravity over Model Context Protocol, or enforce compiler-free pull-request gates in GitHub Actions, Azure DevOps, and GitLab CI."
+        summary="Connect your editor to a local, read-only MCP server or add architecture checks to a CI workflow."
         aside={
           <Link to="/docs/exit-codes" className="link-quiet">
             <span>Exit Codes &amp; Baselines</span>
@@ -114,7 +114,7 @@ export const IntegrationsPage: React.FC = () => {
           <div
             role="tablist"
             aria-label="AI coding agent editors"
-            className="mt-8 grid grid-cols-2 border-t border-l border-[var(--color-border-strong)] sm:mt-10 sm:flex sm:flex-nowrap sm:border-t-0 sm:border-b sm:border-l-0"
+            className="mt-8 grid grid-cols-2 border-t border-l border-[var(--color-border-strong)] sm:mt-10 sm:flex sm:flex-wrap sm:border-t-0 sm:border-b sm:border-l-0"
           >
             {AGENT_RECIPES.map((agent, idx) => {
               const selected = agent.id === activeAgent.id;
@@ -177,7 +177,7 @@ export const IntegrationsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 2: Interactive 14-Tool MCP Payload Inspector */}
+      {/* Section 2: MCP tool inspector */}
       <section
         id="mcp-tools"
         aria-labelledby="mcp-tools-heading"
@@ -189,15 +189,24 @@ export const IntegrationsPage: React.FC = () => {
               id="mcp-tools-heading"
               className="m-0 text-[clamp(1.65rem,2.9vw,2.35rem)] font-medium tracking-[-0.025em] leading-[1.16] text-balance text-[var(--color-text-primary)]"
             >
-              Fourteen read-only MCP tools exposed to your agent.
+              Which MCP tools can I use?
             </h2>
             <p className="mt-3 mb-0 font-editorial-sans text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-              Inspect the structured responses returned to LLM tool calls over local stdio (alongside three hardened prompts and workspace path confinement via <code className="font-editorial-mono text-xs">--allow-root</code>).
+              NuGet v{BRAND.version} includes {STABLE_TOOLS.size} tools. The{' '}
+              <a className="sample-link" href={BRAND.sourceGuide}>source build</a> includes all {MCP_TOOLS.length}.
+              Select a tool to see its arguments and an illustrative response excerpt.
             </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] sm:mt-10 lg:grid-cols-12">
-            <div className="grid min-w-0 grid-cols-1 border-b border-[var(--color-border-strong)] sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 lg:border-r lg:border-b-0">
+            <label className="grid gap-2 p-4 lg:hidden">
+              MCP tool
+              <select className="min-h-11 w-full min-w-0 bg-[var(--color-bg-sunken)] px-2 font-editorial-mono text-xs"
+                value={selectedToolName} onChange={(event) => setSelectedToolName(event.target.value)}>
+                {MCP_TOOLS.map((tool) => <option key={tool.name} value={tool.name}>{tool.name}{STABLE_TOOLS.has(tool.name) ? '' : ' · Source'}</option>)}
+              </select>
+            </label>
+            <div className="hidden min-w-0 border-r border-[var(--color-border-strong)] lg:col-span-4 lg:block">
               {MCP_TOOLS.map((tool, tIdx) => {
                 const selected = tool.name === activeTool.name;
                 const isLast = tIdx === MCP_TOOLS.length - 1;
@@ -225,6 +234,7 @@ export const IntegrationsPage: React.FC = () => {
                   >
                     <span className="break-words font-editorial-mono text-xs font-medium text-[var(--color-text-primary)] sm:text-[0.8125rem]">
                       {tool.name}
+                      {!STABLE_TOOLS.has(tool.name) && <span className="ml-2 text-[var(--color-accent)] text-[.6875rem]">Source</span>}
                     </span>
                     <span className="font-editorial-sans text-xs leading-[1.45] text-[var(--color-text-secondary)]">
                       {tool.whenAgentCallsIt}
@@ -234,18 +244,19 @@ export const IntegrationsPage: React.FC = () => {
               })}
             </div>
 
-            <div className="flex min-w-0 flex-col justify-between lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8 lg:sticky lg:top-20 lg:self-start">
               <div className="border-b border-[var(--color-border-subtle)] p-4 sm:p-7">
                 <code className="block break-words font-editorial-mono text-xs font-medium text-[var(--color-text-primary)] sm:text-sm">
                   {activeTool.signature}
                 </code>
                 <p className="mt-2.5 mb-0 max-w-[66ch] font-editorial-sans text-sm leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-                  {activeTool.purpose}
+                  {activeTool.purpose}{' '}
+                  <strong className="text-[var(--color-accent)]">{STABLE_TOOLS.has(activeTool.name) ? 'Available on NuGet.' : 'Requires the source build.'}</strong>
                 </p>
               </div>
 
               <CodeBlock
-                label={`MCP Tool Response · ${activeTool.name}`}
+                label={`Example excerpt · ${activeTool.name}`}
                 code={activeTool.sampleResponse}
                 tone="inverse"
                 wrap={activeTool.name !== 'trace_slice' && activeTool.name !== 'trace_entity_impact'}
@@ -279,7 +290,7 @@ export const IntegrationsPage: React.FC = () => {
           <div
             role="tablist"
             aria-label="CI/CD platforms"
-            className="mt-8 grid grid-cols-2 border-t border-l border-[var(--color-border-strong)] sm:mt-10 sm:flex sm:flex-nowrap sm:border-t-0 sm:border-b sm:border-l-0"
+            className="mt-8 grid grid-cols-2 border-t border-l border-[var(--color-border-strong)] sm:mt-10 sm:flex sm:flex-wrap sm:border-t-0 sm:border-b sm:border-l-0"
           >
             {CI_RECIPES.map((ci, idx) => {
               const selected = ci.id === activeCi.id;

@@ -24,18 +24,17 @@ export const InstallSection: React.FC = () => (
           </h2>
 
           <p className="mt-5 mb-0 max-w-[31rem] text-base leading-[1.6] text-pretty text-[var(--color-text-secondary)]">
-            Ships as a global .NET 8+ tool under the{' '}
+            Install Noctua with the .NET 8 SDK or newer. The NuGet package is{' '}
             <code className="font-editorial-mono text-[0.9em] text-[var(--color-text-primary)]">
               {BRAND.nugetPackage}
             </code>{' '}
-            package. MIT licensed, zero telemetry, ready for local repositories, CI pipelines, and
-            MCP coding agents.
+            and the command is <code>{BRAND.cliBinary}</code>. Run it from the folder you want to map.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
             <InstallCommandButton />
             <Link to="/quickstart" className="btn-primary">
-              <span>Interactive Quickstart</span>
+              <span>Quickstart</span>
               <ChevronRightIcon className="size-3.5" />
             </Link>
             <a
@@ -54,17 +53,17 @@ export const InstallSection: React.FC = () => (
         <div className="min-w-0 lg:col-span-5">
           <div className="border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] p-4 sm:p-6">
             <div className="font-editorial-mono text-xs text-[var(--color-text-muted)]">
-              First three commands
+              From your solution folder
             </div>
             <pre className="mt-3 mb-0 overflow-x-auto font-editorial-mono text-[0.71875rem] leading-[1.7] text-[var(--color-text-primary)] sm:text-xs sm:leading-[1.75]">
-              <code>{`# 1. Generate ARCHITECTURE.md with Mermaid diagrams
-$ ${BRAND.cliBinary} .
+              <code>{`# Markdown with Mermaid diagrams
+${BRAND.cliBinary} .
 
-# 2. Build a zero-JS offline interactive HTML explorer
-$ ${BRAND.cliBinary} . --format html --render svg
+# Offline HTML with inline SVG
+${BRAND.cliBinary} . --format html --render svg
 
-# 3. Serve live architecture DNA to your AI coding agent
-$ ${BRAND.cliBinary} . --mcp`}</code>
+# Read-only MCP server
+${BRAND.cliBinary} . --mcp`}</code>
             </pre>
           </div>
         </div>

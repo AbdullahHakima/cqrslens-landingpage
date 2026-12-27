@@ -40,9 +40,9 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
     id: 'modeling-and-closed-loop-tdd',
     horizon: 'next',
     area: 'Agents & IDE',
-    title: 'Architecture Proposals, Bidirectional Impact & Closed-Loop TDD (14 MCP Tools)',
+    title: 'Architecture proposals, change impact and test verification',
     summary:
-      'Adds `--proposal`, `--impact`, `--draft-slice`, `--slice-design`, `--tdd-check` with `.trx` verification across CQRS and universal targets, plus 14 read-only MCP tools, 3 prompts, and `McpPathGuard` confinement.',
+      'Adds `--proposal`, `--impact`, `--draft-slice`, `--slice-design`, `--tdd-check` with `.trx` verification across CQRS and universal targets, plus 16 read-only MCP tools and three workflow prompts.',
     deliverable: 'Landed on main (post-v1.1.0)',
   },
 

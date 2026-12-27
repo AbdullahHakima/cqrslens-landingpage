@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
+import React from 'react';
 import { CheckIcon, CopyIcon } from './Icons';
 
 interface CodeBlockProps {
@@ -20,33 +21,8 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   wrap = false,
   className = '',
 }) => {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<number>(0);
-
-  useEffect(() => {
-    return () => window.clearTimeout(timerRef.current);
-  }, []);
-
-  const handleCopy = async () => {
-    const payload = copyText ?? code;
-    try {
-      await navigator.clipboard.writeText(payload);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = payload;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-    }
-    setCopied(true);
-    window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), 1800);
-  };
-
+  const [status, handleCopy] = useCopy(copyText ?? code);
+  const copied = status === 'copied';
   const isInverse = tone === 'inverse';
 
   return (
@@ -100,11 +76,13 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
           }`}
         >
           {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
-          <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+          <span aria-live="polite">{status === 'error' ? 'Copy failed' : copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
 
       <pre
+        tabIndex={wrap ? undefined : 0}
+        aria-label={label}
         className={`m-0 p-3.5 font-editorial-mono text-[0.71875rem] leading-[1.68] sm:p-5 sm:text-xs sm:leading-[1.7] ${
           wrap ? 'whitespace-pre-wrap break-words' : 'overflow-x-auto'
         }`}

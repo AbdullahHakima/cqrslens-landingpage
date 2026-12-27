@@ -34,7 +34,7 @@ export function createOwlHalftoneMaterial(): ShaderMaterial {
       uFootY: { value: 0.2 },
       uRowPitch: { value: 7.0 },
       uColPitch: { value: 4.5 },
-      uSonarMaskLeft: { value: 1.0 },
+      uSonarMaskLeft: { value: 0.0 },
     },
     vertexShader: /* glsl */ `
       varying vec2 vUv;
@@ -108,7 +108,7 @@ export function createOwlHalftoneMaterial(): ShaderMaterial {
         bool inStage = all(greaterThanEqual(stageUv, vec2(0.0))) && all(lessThanEqual(stageUv, vec2(1.0)));
         bool cellInStage = all(greaterThanEqual(qUv, vec2(0.0))) && all(lessThanEqual(qUv, vec2(1.0)));
         if (!inStage && !cellInStage) {
-          gl_FragColor = vec4(uPaperColor, 1.0);
+          gl_FragColor = vec4(0.0);
           return;
         }
 
@@ -193,7 +193,8 @@ export function createOwlHalftoneMaterial(): ShaderMaterial {
         }
 
         vec3 finalColor = mix(baseColor, uInkColor, inkMask);
-        gl_FragColor = vec4(finalColor, 1.0);
+        // Leave the drafting grid visible between the shadow lines.
+        gl_FragColor = vec4(finalColor, max(smoothIsOwl, inkMask));
       }
     `,
     depthTest: false,

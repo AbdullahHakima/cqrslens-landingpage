@@ -91,7 +91,7 @@ export const ExamplesPage: React.FC = () => {
           <div
             role="tablist"
             aria-label="Open-source .NET benchmark repositories"
-            className="mt-8 grid grid-cols-2 border-t border-l border-[var(--color-border-strong)] sm:mt-9 lg:flex lg:flex-nowrap lg:border-t-0 lg:border-b lg:border-l-0"
+            className="mt-8 grid grid-cols-2 border-t border-l border-[var(--color-border-strong)] sm:mt-9 lg:flex lg:flex-wrap lg:border-t-0 lg:border-b lg:border-l-0"
           >
             {CORPUS_EXAMPLES.map((ex, idx) => {
               const selected = ex.id === active.id;

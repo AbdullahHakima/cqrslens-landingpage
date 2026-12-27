@@ -12,23 +12,23 @@ export const ROUTES: readonly RouteMeta[] = [
   {
     path: '/',
     label: 'Home',
-    title: `${BRAND.name} — Static .NET Architecture Cartography (${BRAND.codename})`,
+    title: 'Noctua — Map your .NET architecture',
     description:
-      'Map any .NET solution (Layered, MVC, Minimal APIs, gRPC, Blazor, Workers, Clean Architecture, MediatR, Mediator, or Wolverine) without building it. Generates ARCHITECTURE.md diagrams, offline zero-JS HTML portals, CI guardrails, TDD checks, and 14 MCP tools.',
+      'Trace .NET project dependencies, CQRS handlers and EF Core relationships from C# source. Generate local reports without building or restoring your solution.',
   },
   {
     path: '/quickstart',
     label: 'Quickstart',
     title: `Quickstart — ${BRAND.name} (.NET CLI & MCP Setup)`,
     description:
-      `Install ${BRAND.name} (${BRAND.nugetPackage}) and generate your first .NET architecture & CQRS map, GitHub Actions PR gate, or 14-tool MCP coding agent server in under 60 seconds.`,
+      'Install the Noctua CLI from NuGet, generate a local report, connect an MCP client or check a pull request.',
   },
   {
     path: '/features',
     label: 'Features',
     title: `Features & Comparison — ${BRAND.name}`,
     description:
-      'Explore zero-build text and Roslyn static engines, universal system entrypoints, non-EF data stores, vertical-slice and DI-resolved DbContext cartography, modeling & TDD checks, deterministic SVG/Mermaid/SARIF outputs, and comparisons with NetArchTest, ArchUnitNET, and NDepend.',
+      'Compare the text and Roslyn scanners, inspect project and data models, and explore supported report formats.',
     showInHeader: true,
   },
   {
@@ -36,7 +36,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Use Cases',
     title: `Use Cases — ${BRAND.name} Architecture Workflows`,
     description:
-      'Concrete workflows for auditing inherited .NET monorepos, grounding AI coding agents over 14 MCP tools, enforcing architecture boundaries in pull requests, and tracing entity & data-store blast radius.',
+      'Explore an unfamiliar .NET solution, check a pull request, trace an entity change or connect a coding agent.',
     showInHeader: true,
   },
   {
@@ -44,7 +44,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Docs',
     title: `Documentation & CLI Reference — ${BRAND.name}`,
     description:
-      `Complete technical manual for ${BRAND.name} (${BRAND.cliBinary} CLI): command-line flags, .cqrslens.json rule configuration, output schemas, dual analysis engines, modeling/TDD checks, and deterministic CI exit codes.`,
+      'Look up cqrslens options, configuration files, report formats, analysis modes and CI exit codes for Noctua.',
     showInHeader: true,
   },
   {
@@ -52,7 +52,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Rules',
     title: `Static Architecture Rules Catalog — ${BRAND.name}`,
     description:
-      'Reference specification for all 12 static architecture and DI cycle checks, including default severities, .cqrslens.json overrides, and C# violation vs. fix examples.',
+      'Look up architecture rules, default severities, configuration options and C# examples for the Noctua source build.',
     showInHeader: true,
   },
   {
@@ -60,7 +60,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Integrations',
     title: `MCP Agents & CI/CD Integrations — ${BRAND.name}`,
     description:
-      'Copy-paste setups for Claude Code, Cursor, VS Code, Antigravity (14-tool MCP server), GitHub Actions sticky PR diffs, SARIF code scanning, Azure DevOps, and GitLab CI.',
+      'Connect an editor to the read-only MCP server or run architecture checks in GitHub Actions, Azure DevOps or GitLab CI.',
     showInHeader: true,
   },
   {
@@ -68,7 +68,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Examples',
     title: `Sample Architecture Reports — ${BRAND.name}`,
     description:
-      'Inspect real static architecture maps, SVG dependency graphs, and vertical-slice traces generated from jasontaylordev, ardalis, kgrzybek, and martinothamar open-source .NET repositories.',
+      'Explore reports from four open-source .NET projects. Inspect dependencies, handlers, validators and architecture checks.',
     showInHeader: true,
   },
   {
@@ -84,7 +84,7 @@ export const ROUTES: readonly RouteMeta[] = [
     label: 'Roadmap',
     title: `Roadmap — ${BRAND.name} Architecture Direction`,
     description:
-      `Mirrors ROADMAP.md in the ${BRAND.codename} repository: shipped capabilities, universal .NET cartography, closed-loop TDD modeling, and unscheduled ideas such as F# project support.`,
+      'See what shipped on NuGet, what is available in the source build and which ideas are still under consideration.',
     showInHeader: true,
   },
 ] as const;

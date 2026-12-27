@@ -98,7 +98,7 @@ export const RulesPage: React.FC = () => {
       <PageMasthead
         pixelLines={['RULES']}
         srTitle={`Static Architecture Rules Catalog — ${BRAND.name}`}
-        summary="Specification for all twelve deterministic .NET architecture, DI cycle, and CQRS checks. Every rule has a stable anchor URL for SARIF diagnostics, .cqrslens.json severity tuning, and C# violation vs. resolution patterns."
+        summary="Look up the default severity and a C# fix for each rule. NuGet v1.1.0 has 11 checks. The source build adds service dependency cycles and makes layer checks configurable by layer model."
         aside={
           <Link to="/docs/configuration" className="link-quiet">
             <span>Configure .cqrslens.json</span>

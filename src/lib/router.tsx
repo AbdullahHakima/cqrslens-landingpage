@@ -92,17 +92,20 @@ export const RouterProvider: React.FC<{
 
   const scrollToHashOrTop = useCallback((hash: string, smoothHash = false) => {
     if (hash && hash.length > 1) {
-      const targetId = decodeURIComponent(hash.slice(1));
+      let targetId = hash.slice(1);
+      try { targetId = decodeURIComponent(targetId); } catch { /* Keep literal percent signs. */ }
       window.requestAnimationFrame(() => {
         const el = document.getElementById(targetId);
         if (el) {
-          el.scrollIntoView({ behavior: smoothHash ? 'smooth' : 'auto', block: 'start' });
+          const animate = smoothHash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          el.scrollIntoView({ behavior: animate ? 'smooth' : 'instant', block: 'start' });
+          if (el.hasAttribute('tabindex')) el.focus({ preventScroll: true });
           return;
         }
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       });
     } else {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, []);
 
